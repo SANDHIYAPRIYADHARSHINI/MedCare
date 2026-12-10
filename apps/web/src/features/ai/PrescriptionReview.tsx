@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef } from "react";
 import {
   CheckCircle,
   Warning,
@@ -30,13 +30,6 @@ interface PrescriptionReviewProps {
 type ZoomStep = 1.0 | 1.25 | 1.5 | 2.0;
 const ZOOM_STEPS: ZoomStep[] = [1.0, 1.25, 1.5, 2.0];
 
-interface LeaderLineCoords {
-  startX: number;
-  startY: number;
-  endX: number;
-  endY: number;
-}
-
 export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
   extraction,
   imageUrl = "/rx_demo_001.png",
@@ -63,9 +56,6 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
   const [highlightedLineIds, setHighlightedLineIds] = useState<string[]>([]);
   const [activeFieldKey, setActiveFieldKey] = useState<string | null>(null);
 
-  // Leader line coordinates
-  const [leaderLine, setLeaderLine] = useState<LeaderLineCoords | null>(null);
-
   // Acknowledgement state for flagged medicines
   const [acknowledgedMedIds, setAcknowledgedMedIds] = useState<Record<string, boolean>>({});
   const [isConfirmed, setIsConfirmed] = useState(false);
@@ -74,9 +64,7 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
   const [isMobileSheetOpen, setIsMobileSheetOpen] = useState(false);
 
   // Container refs
-  const layoutRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
-  const activeFieldRef = useRef<HTMLElement | null>(null);
 
   // Flagged items calculation
   const flaggedMeds = extraction.medicines.filter((m) => m.status === "needs_review");
@@ -146,72 +134,19 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
     });
   };
 
-  // Compute leader line between active field and first matching highlighted paper line
-  const updateLeaderLine = useCallback(() => {
-    if (!layoutRef.current || highlightedLineIds.length === 0 || !activeFieldRef.current) {
-      setLeaderLine(null);
-      return;
-    }
-
-    const firstLineId = highlightedLineIds[0];
-    const lineEl = document.getElementById(`ocr-line-${firstLineId}`);
-    if (!lineEl || !activeFieldRef.current) {
-      setLeaderLine(null);
-      return;
-    }
-
-    const containerRect = layoutRef.current.getBoundingClientRect();
-    const fieldRect = activeFieldRef.current.getBoundingClientRect();
-    const lineRect = lineEl.getBoundingClientRect();
-
-    // Check if on desktop (side by side layout)
-    if (window.innerWidth < 992) {
-      setLeaderLine(null);
-      return;
-    }
-
-    // Start at the left-center of the active field card
-    const startX = fieldRect.left - containerRect.left;
-    const startY = fieldRect.top + fieldRect.height / 2 - containerRect.top;
-
-    // End at the right-center of the paper highlight line
-    const endX = lineRect.right - containerRect.left;
-    const endY = lineRect.top + lineRect.height / 2 - containerRect.top;
-
-    setLeaderLine({ startX, startY, endX, endY });
-  }, [highlightedLineIds]);
-
-  // Recompute leader line on scroll, zoom, or resize
-  useEffect(() => {
-    const rafId = requestAnimationFrame(() => {
-      updateLeaderLine();
-    });
-    window.addEventListener("resize", updateLeaderLine);
-    window.addEventListener("scroll", updateLeaderLine, true);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", updateLeaderLine);
-      window.removeEventListener("scroll", updateLeaderLine, true);
-    };
-  }, [updateLeaderLine, zoomStep, panOffset]);
-
   // Field hover and focus handlers
   const handleFieldHover = (
     fieldKey: string,
-    lineIds: string[],
-    element: HTMLElement | null
+    lineIds: string[]
   ) => {
     setActiveFieldKey(fieldKey);
     setHighlightedLineIds(lineIds);
-    activeFieldRef.current = element;
     if (onHoverLine) onHoverLine(lineIds);
   };
 
   const handleFieldLeave = () => {
     setActiveFieldKey(null);
     setHighlightedLineIds([]);
-    activeFieldRef.current = null;
-    setLeaderLine(null);
     if (onHoverLine) onHoverLine([]);
   };
 
@@ -405,41 +340,9 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
   return (
     <div
-      ref={layoutRef}
       className="prescription-review-layout"
       aria-label="Prescription verification interface"
     >
-      {/* Dynamic SVG Leader Line Overlay */}
-      {leaderLine && (
-        <svg className="leader-line-svg" aria-hidden="true">
-          <motion.path
-            className="leader-line-path"
-            d={`M ${leaderLine.startX} ${leaderLine.startY} C ${leaderLine.startX - 45} ${leaderLine.startY}, ${leaderLine.endX + 45} ${leaderLine.endY}, ${leaderLine.endX} ${leaderLine.endY}`}
-            stroke="var(--primary)"
-            strokeWidth="1.75"
-            strokeDasharray="4 3"
-            fill="none"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{ pathLength: 1, opacity: 0.95 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
-          />
-          <circle
-            cx={leaderLine.startX}
-            cy={leaderLine.startY}
-            r="3.5"
-            fill="var(--primary)"
-          />
-          <circle
-            cx={leaderLine.endX}
-            cy={leaderLine.endY}
-            r="3.5"
-            fill="var(--highlighter)"
-            stroke="var(--primary)"
-            strokeWidth="1.5"
-          />
-        </svg>
-      )}
-
       {/* ------------------------------------------------------------------ */}
       {/* Left Column (Desktop Sticky): Document Viewer                      */}
       {/* ------------------------------------------------------------------ */}
@@ -566,13 +469,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
                 <div className="med-fields-grid">
                   {/* Name Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-name`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-name` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-name`, med.name.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-name`, med.name.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-name`, med.name.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-name`, med.name.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >
@@ -589,13 +489,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
                   {/* Strength Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-strength`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-strength` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-strength`, med.strength.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-strength`, med.strength.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-strength`, med.strength.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-strength`, med.strength.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >
@@ -614,13 +511,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
                   {/* Frequency Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-frequency`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-frequency` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-frequency`, med.frequency.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-frequency`, med.frequency.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-frequency`, med.frequency.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-frequency`, med.frequency.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >
@@ -637,13 +531,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
                   {/* Timing Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-timing`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-timing` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-timing`, med.timing.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-timing`, med.timing.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-timing`, med.timing.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-timing`, med.timing.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >
@@ -660,13 +551,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
                   {/* Duration Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-duration`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-duration` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-duration`, med.duration.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-duration`, med.duration.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-duration`, med.duration.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-duration`, med.duration.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >
@@ -683,13 +571,10 @@ export const PrescriptionReview: React.FC<PrescriptionReviewProps> = ({
 
                   {/* Instructions Field */}
                   <div
-                    ref={(el) => {
-                      if (activeFieldKey === `med-${med.id}-instructions`) activeFieldRef.current = el;
-                    }}
                     className={`field-item ${activeFieldKey === `med-${med.id}-instructions` ? "field-active" : ""}`}
-                    onMouseEnter={(e) => handleFieldHover(`med-${med.id}-instructions`, med.instructions.evidence_line_ids, e.currentTarget)}
+                    onMouseEnter={() => handleFieldHover(`med-${med.id}-instructions`, med.instructions.evidence_line_ids)}
                     onMouseLeave={handleFieldLeave}
-                    onFocus={(e) => handleFieldHover(`med-${med.id}-instructions`, med.instructions.evidence_line_ids, e.currentTarget)}
+                    onFocus={() => handleFieldHover(`med-${med.id}-instructions`, med.instructions.evidence_line_ids)}
                     onBlur={handleFieldLeave}
                     tabIndex={0}
                   >

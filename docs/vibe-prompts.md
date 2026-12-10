@@ -25,7 +25,7 @@ Setup: open the repo folder in Antigravity, make sure `AGENTS.md` and `docs/` ar
 "Implement `POST /v1/summaries` and `GET /v1/metrics/benchmark` reading `eval/results/summary.json`. Add `/v1/health` GPU info via rocm-smi if available."
 
 ## P7 — Evals and benchmarks
-"Implement eval/run_extraction_eval.py, run_chat_eval.py, bench_latency.py as described in docs/amd-deployment.md. Save JSON under eval/results and generate summary.json plus a markdown table. Sample GPU stats from rocm-smi once per second during runs."
+"Implement eval/run_extraction_eval.py, run_chat_eval.py, bench_latency.py for extraction, chat safety, and latency evaluation. Save JSON under eval/results and generate summary.json plus a markdown table. Sample GPU stats from rocm-smi once per second during runs."
 
 ## P8 — UI components (coordinate with Member 2's shell)
 "In `apps/web/src/features/ai/` build PrescriptionReview, ChatPanel, VoiceButton, AmdPanel following docs/design.md exactly (tokens, fonts, status language, skeleton loaders, motion with reduced-motion support, no items from the anti-slop list). Use the fixtures first, then the live API. Use the browser agent to screenshot each state and compare with design.md."

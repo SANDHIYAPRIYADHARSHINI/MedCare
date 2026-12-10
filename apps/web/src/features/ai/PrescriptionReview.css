@@ -1,7 +1,7 @@
 /* ==========================================================================
    PrescriptionReview.css — Check Screen (Hero Review Experience)
    Source: docs/design-v2.md — "The paper is the interface."
-   Sticky document viewer, percentage-based highlighter swipes, leader lines,
+   Sticky document viewer, percentage-based highlighter swipes,
    ink-style confidence, and sticky confirm bar with live counter.
    ========================================================================== */
 
@@ -16,20 +16,6 @@
   margin: 0 auto;
 }
 
-/* SVG Leader Line Overlay spanning between paper and cards */
-.leader-line-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 30;
-  overflow: visible;
-}
-
-.leader-line-path {
-  /* motion/react handles pathLength animation */
-}
 
 /* ==========================================================================
    Left Column: Desktop Sticky Document Viewer

@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # CareBridge AI — vLLM Serving on AMD ROCm (Instinct GPU / AMD Developer Cloud)
-# Reference: docs/amd-deployment.md
 # ==============================================================================
 
 set -euo pipefail
@@ -60,7 +59,7 @@ exec docker run --rm -it \
     --dtype bfloat16
 
 # ==============================================================================
-# Flag Explanations & Verification Checklist (docs/amd-deployment.md):
+# Flag Explanations & Verification Checklist:
 # ==============================================================================
 # --max-model-len 8192
 #   [TO_VERIFY]: Adjust based on model context size and available GPU VRAM.

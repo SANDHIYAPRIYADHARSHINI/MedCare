@@ -60,7 +60,7 @@ Time reality: today is Oct 15, deadline Oct 18. Scope is deliberately smaller th
 | ID | P | Requirement | Acceptance |
 |---|---|---|---|
 | AM-1 | M | vLLM on ROCm serving a Gemma vision-capable model on AMD Developer Cloud | `curl /v1/models` OK; `rocm-smi` screenshot under load |
-| AM-2 | M | Whisper and embeddings on the same GPU | GPU memory table in `docs/amd-deployment.md` |
+| AM-2 | M | Whisper and embeddings on the same GPU | GPU memory measurements |
 | AM-3 | M | `bench_latency.py`: concurrency 1/4/8/16 → p50/p95, tokens/s, requests/s | JSON in `eval/results/` |
 | AM-4 | M | Extraction eval on 30 synthetic prescriptions with ground truth | Field accuracy, flag recall, per-field table |
 | AM-5 | M | Chat eval: 40 questions (supported, unsupported, red-flag) | Groundedness, unsupported rate, escalation recall |
