@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: medcare-api
+    runtime: python
+    plan: free
+    rootDir: services/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      DATABASE_URL="postgresql+asyncpg://${DATABASE_URL#*://}"
+      uvicorn app.main:app --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: PROJECT_NAME
+        value: MedCare API
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medcare-db
+          property: connectionString
+      - key: ALLOWED_ORIGINS
+        value: https://medcare-4c33f.web.app,https://medcare-4c33f.firebaseapp.com
+
+databases:
+  - name: medcare-db
+    plan: free
+    ipAllowList: []
