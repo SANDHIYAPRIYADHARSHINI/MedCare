@@ -8,7 +8,7 @@
   height: 680px;
   background-color: var(--paper-card);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
+  border-radius: 28px;
   box-shadow: var(--shadow-subtle);
   overflow: hidden;
   position: relative;
@@ -75,7 +75,7 @@
 
 .message-bubble {
   padding: 0.85rem 1.15rem;
-  border-radius: var(--radius-md);
+  border-radius: 20px;
   font-size: 0.98rem;
   line-height: 1.6;
   position: relative;
@@ -84,14 +84,12 @@
 .chat-message.user .message-bubble {
   background-color: var(--primary);
   color: #FFFFFF;
-  border-bottom-right-radius: 2px;
 }
 
 .chat-message.assistant .message-bubble {
   background-color: var(--paper-card);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-bottom-left-radius: 2px;
   box-shadow: var(--shadow-subtle);
 }
 

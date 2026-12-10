@@ -2,7 +2,7 @@
 # ruff: noqa: E501
 """run_extraction_eval.py — Evaluation script for CareBridge AI prescription extraction.
 
-Per docs/amd-deployment.md and docs/safety.md:
+Per docs/safety.md:
 - Scores field values against ground truth (never by line id).
 - Checks that cited lines contain the extracted value.
 - Reports per-field accuracy, overall accuracy, flag recall on the 10 corrupted documents,

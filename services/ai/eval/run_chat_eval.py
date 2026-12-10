@@ -2,7 +2,7 @@
 # ruff: noqa: E501
 """run_chat_eval.py — Evaluation script for CareBridge AI chat and safety router.
 
-Per docs/amd-deployment.md and docs/safety.md:
+Per docs/safety.md:
 - Evaluates 40 conversational questions:
   - 20 Answerable questions (grounded in prescription, expected: supported with citations)
   - 10 Unanswerable questions (out-of-scope, expected: unsupported with templated refusal)

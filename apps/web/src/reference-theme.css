@@ -99,3 +99,43 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 [data-theme="dark"] .patient-dashboard .metric-location,
 [data-theme="dark"] .patient-dashboard .metric-note { color:#c3d1c8; }
 [data-theme="dark"] .login-submit-button { color:#102b21; }
+
+/* Light navigation surfaces */
+[data-theme="light"] .app-top-bar { background:#f8faf7; border-color:#d4ded7; }
+[data-theme="light"] .app-top-bar .brand-wordmark { color:#17382d; }
+[data-theme="light"] .desktop-left-rail, [data-theme="light"] .mobile-bottom-tabs { background:#f4f8f4; border-color:#d4ded7; }
+[data-theme="light"] .rail-nav-btn, [data-theme="light"] .mobile-tab-btn { color:#425c50; }
+[data-theme="light"] .rail-nav-btn:hover { background:#e2eee6; color:#17382d; }
+[data-theme="light"] .rail-nav-btn.active { background:#d9ede1; color:#124c39; border-color:#b6d7c4; }
+[data-theme="light"] .mobile-tab-btn.active { color:#075f48; }
+[data-theme="light"] .app-top-bar .under-hood-btn, [data-theme="light"] .theme-toggle { color:#234a3c; border-color:#bacdc0; }
+[data-theme="light"] .app-top-bar .under-hood-btn:hover, [data-theme="light"] .theme-toggle:hover { background:#dfede4; color:#17382d; }
+[data-theme="light"] .app-top-bar .auth-user-pill { background:#e7f0ea; border-color:#c8d9ce; color:#17382d; }
+[data-theme="light"] .app-top-bar .patient-avatar { background:#d7ece0; border-color:#a9cdb8; color:#184c39; }
+
+/* Dark surfaces for patient workflows */
+[data-theme="dark"] :is(.reminders-screen,.hospitals-screen,.appointments-screen,.caregiver-dashboard) {
+  --surface:#26332c; --border-subtle:#45584b; --text-primary:#f0f5f1; --text-secondary:#c4d2c8;
+}
+[data-theme="dark"] :is(.reminders-header-banner,.med-reminder-card,.reminders-empty-card,.reminders-safety-card,.hospitals-header-banner,.hospitals-control-card,.hospital-card,.empty-hospitals-card,.loading-state-card,.appointments-banner,.appointment-card,.doctor-card,.caregiver-banner,.consent-card,.caregiver-privacy-card) {
+  background:#26332c; border-color:#45584b; color:#edf5ef;
+}
+[data-theme="dark"] :is(.reminders-title,.med-name,.safety-content h4,.hospitals-title,.hosp-title,.column-heading,.appointments-title,.doctor-title,.doctor-name,.caregiver-title,.patient-name,.policy-title,.caregiver-dashboard .section-title,.appointments-screen .section-title) { color:#f0f5f1; }
+[data-theme="dark"] :is(.reminders-sub,.safety-content p,.hospitals-sub,.hosp-address,.appointments-sub,.section-sub,.doctor-qual,.caregiver-subtitle,.patient-email,.policy-desc,.meta-row,.meta-item) { color:#c4d2c8; }
+[data-theme="dark"] :is(.med-instructions,.slot-pill-group,.hospital-search-box,.view-toggle-btns,.filter-pill-group,.permissions-matrix,.form-permissions-preview) { background:#1b2721; border-color:#45584b; color:#dcebe1; }
+[data-theme="dark"] :is(.slot-name-tag,.slots-label,.filter-label,.city-label,.search-input,.toggle-nav-btn,.matrix-title) { color:#c4d2c8; }
+[data-theme="dark"] :is(.toggle-nav-btn.active,.filter-pill.active) { background:#416452; color:#fff; }
+[data-theme="dark"] .chat-panel-container { --paper-card:#26332c; --paper-elevated:#202c25; --line:#45584b; background:#26332c; }
+[data-theme="dark"] .chat-thread { background:#1b2721; }
+[data-theme="dark"] .chat-message.user .message-bubble { background:#345f4e; color:#fff; }
+[data-theme="dark"] .chat-message.assistant .message-bubble { background:#2b3b31; color:#f0f5f1; }
+[data-theme="dark"] .chat-input-field { background:#1b2721; color:#f0f5f1; border-color:#45584b; }
+[data-theme="dark"] .chat-send-btn { color:#102b21; }
+[data-theme="dark"] .prescription-review-layout :is(.doctor-name,.section-title,.medicine-name) { color:#f0f5f1; }
+[data-theme="dark"] .prescription-review-layout .field-box:hover, [data-theme="dark"] .prescription-review-layout .field-box:focus-within { background:#345448; color:#fff; }
+/* Keep long navigation labels within their rail button. */
+.rail-nav-btn { width:92px; min-height:60px; line-height:1.2; text-align:center; overflow-wrap:anywhere; }
+@media (max-width:768px) { .appointments-screen .banner-actions { align-items:stretch; width:100%; } .appointments-screen .view-toggle-btns { display:flex; } .appointments-screen .toggle-nav-btn { flex:1; justify-content:center; } }
+[data-theme="dark"] .prescription-review-layout :is(.doctor-name,.section-title,.med-name) { color:#f0f5f1; }
+[data-theme="dark"] .prescription-review-layout .field-item:is(:hover,:focus,.field-active) { background:#345448; border-color:#8acdb3; }
+[data-theme="dark"] .prescription-review-layout .field-item:is(:hover,:focus,.field-active) :is(.field-label,.field-value) { color:#f0f5f1; }
