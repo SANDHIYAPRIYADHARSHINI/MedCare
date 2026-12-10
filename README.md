@@ -1,4 +1,32 @@
-# MedCare: Patient-Centered Prescription & Care Companion
+# MedCare | Last-mile medicine supply intelligence
+
+[Open the supply dashboard](https://medcare-4c33f.web.app/inventory/) · [Patient companion](https://medcare-4c33f.web.app/login)
+
+A district pharmacy planner can see a shortage before the shelf is empty, find usable stock at a nearby facility, and review a transfer or purchase proposal. The dashboard opens without a sign-in and runs on simulated inventory. Approval changes the local planning scenario only.
+
+## Try the challenge workflow
+
+1. Open the dashboard and select Salem PHC. Expand ORS sachets under Inventory outlook to inspect its 28 days of dispensing history, dated lots, expected receipts and predicted shortage date.
+2. Review a transfer. Compare projected unmet demand before and after the proposed shipment. The explanation identifies the donor, destination, units, expiry, arrival date and donor coverage rule.
+3. Approve in simulation. Stock leaves the donor, appears as an expected receipt at the destination and consumes the route's remaining capacity. Inspect the updated forecast and planning log.
+4. Review a purchase when feasible transfers cannot cover demand. Use Reset simulation to replay the original snapshot.
+
+## How the forecasts and decisions work
+
+- **Demand and stockouts.** Each facility–medicine series independently fits a rolling mean and a least-squares trend. Seven walk-forward one-day predictions select the lower mean-absolute-error model. A 30-day simulation consumes lots in expiry order and dates the first unmet request. A zero balance alone is not a shortage.
+- **Expiry.** Each lot has an exclusive expiry date. Remaining units on that date count as projected waste. The outlook shows which lot to prioritize and how many units could expire.
+- **Redistribution.** The planner processes earlier projected shortages first. It matches identical medicines, strengths and forms, filters out late routes and expired stock, and shares a finite transport allowance across each directed lane. Donors retain coverage through supplier lead time plus seven days. Feasible lots are considered in expiry order.
+- **Procurement.** Confirmed receipts and proposed transfers reduce the purchase requirement. The planner orders only units usable from the supplier's arrival through the safety window. It flags gaps before arrival for escalation.
+- **Limits.** This is a deterministic planning simulation with synthetic histories, not measured clinical or supply-chain performance. The forecast is a point estimate. The greedy allocation does not guarantee a network-wide optimum. Browser approvals are for evaluating scenarios, not authenticated orders or physical shipments. The supply module runs independently of the prescription AI service.
+
+## Run and verify
+
+From the repo root, run `node --test apps/web/tests/supply.test.mjs`. The forecasting and simulation code has no third-party runtime dependencies. For the complete site run `npm ci` and `npm run dev` in `apps/web`. The inventory module is also independently runnable with `python -m http.server 8000 --directory apps/web/public` at `http://localhost:8000/inventory/`.
+
+**Cloud Run packaging.** The web container listens on port 8080. Build with `docker build -t medcare-web apps/web` and run with `docker run --rm -p 8080:8080 medcare-web`. The published demo uses Firebase Hosting. A billing-enabled Google Cloud project is required to deploy the container on Cloud Run.
+
+## Patient companion
+
 
 MedCare bridges patient health literacy, clinical safety, and accessibility. It digitizes paper prescriptions (supporting both English and Tamil), verifies extracted dosages against deterministic clinical safety gates, and provides a citation-grounded conversational assistant that empowers patients while keeping healthcare professionals firmly in the loop.
 

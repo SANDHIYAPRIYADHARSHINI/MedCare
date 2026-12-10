@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedCare | Medicine supply intelligence</title><link rel="stylesheet" href="/inventory/style.css"></head>
+<body><a class="skip" href="#main">Skip to inventory</a>
+<header><b>MedCare</b><span>Supply operations</span><a href="/login">Patient companion ↗</a></header>
+<main id="main"><p class="eyebrow">NETWORK PLANNING · SYNTHETIC INVENTORY</p>
+<h1>Prevent medicine stockouts</h1><p class="intro">Forecast shortages, find expiring stock and plan transfers before the next supplier delivery.</p>
+<div class="toolbar"><label>Facility <select id="site"></select></label><span>Inventory snapshot · 10 Dec 2026</span></div>
+<section class="stats" id="stats" aria-label="Inventory summary"></section>
+<section><h2>Replenishment proposals</h2><p>Review a proposal to reserve a lot or model a purchase. Changes stay in this browser simulation.</p><div id="actions"></div></section>
+<section><h2>Inventory outlook</h2><p>First day of unmet demand within 30 days. Open a medicine to inspect its evidence.</p><div id="records"></div></section>
+<section><h2>Planning log</h2><div id="log"></div><button id="reset" hidden>Reset simulation</button></section>
+<p role="status" aria-live="polite" id="notice"></p></main>
+<dialog id="review" aria-labelledby="dialogTitle"><h2 id="dialogTitle">Review proposal</h2><div id="reviewBody"></div><div class="buttons"><button id="cancel">Cancel</button><button class="primary" id="confirm">Approve in simulation</button></div></dialog>
+<script type="module" src="/inventory/app.mjs"></script></body></html>
