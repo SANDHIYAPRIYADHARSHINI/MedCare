@@ -1,4 +1,4 @@
-"""Health check endpoint reporting AMD Token Factory status, model, and CPU services."""
+"""Health check endpoint reporting configured LLM endpoint status, model, and CPU services."""
 
 from __future__ import annotations
 
@@ -30,13 +30,8 @@ async def check_models_available(settings: Settings) -> bool:
         _model_available = True
         return True
 
-    if not settings.LLM_API_KEY or settings.LLM_API_KEY.strip() in ("", "local", "unset"):
-        _models_checked = True
-        _model_available = False
-        return False
-
     url = f"{settings.LLM_BASE_URL.rstrip('/')}/models"
-    headers = {"Authorization": f"Bearer {settings.LLM_API_KEY}"}
+    headers = {"Authorization": f"Bearer {settings.LLM_API_KEY}"} if settings.LLM_API_KEY else {}
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
             res = await client.get(url, headers=headers)
@@ -53,7 +48,7 @@ async def check_models_available(settings: Settings) -> bool:
             else:
                 _model_available = False
     except Exception as exc:
-        logger.warning("Could not probe AMD Token Factory /models: %s", exc)
+        logger.warning("Could not probe configured LLM endpoint /models: %s", exc)
         _model_available = False
 
     _models_checked = True
@@ -69,10 +64,10 @@ async def health(
     settings: Settings = Depends(get_settings),
     embedder: BaseEmbedder = Depends(get_active_embedder),
 ) -> dict[str, Any]:
-    """Returns system status with LLM on AMD Token Factory (hosted) and CPU for OCR/embeddings."""
+    """Returns system status with LLM on configured LLM endpoint and CPU for OCR/embeddings."""
     model_avail = await check_models_available(settings)
-    compute_location = "hosted on AMD Token Factory"
-    device = "hosted on AMD Token Factory"
+    compute_location = "unknown"
+    device = "unknown"
 
     # Check if STT model is actually loaded in memory
     stt_model = "not configured"
@@ -106,7 +101,7 @@ async def health(
         "compute_location": compute_location,
         "gpu": compute_location,
         "device": device,
-        "llm_host": "AMD Token Factory",
+        "llm_host": "configured LLM endpoint",
         "ocr_device": "Host CPU",
         "embed_device": "Host CPU",
         "stt_model": stt_model,

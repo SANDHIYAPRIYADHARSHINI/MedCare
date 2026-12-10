@@ -1,6 +1,6 @@
 """OpenAI-compatible async LLM / VLM client for CareBridge AI.
 
-Connects to vLLM on ROCm (AMD Developer Cloud) or AMD Token Factory.
+Connects to vLLM on ROCm (AMD Developer Cloud) or configured LLM endpoint.
 Supports vision inputs (base64 image_url), JSON-mode with one automatic retry,
 and latency / token metrics tracking.
 Configured strictly through environment variables.
@@ -249,7 +249,7 @@ class LLMClient:
                 model=self.model,
                 tokens_in=tokens_in,
                 tokens_out=tokens_out,
-                gpu="AMD Token Factory",
+                gpu="unknown",
             )
             return LLMResponse(content=content, parsed_json=None, metrics=metrics, raw=raw_res)
 
@@ -261,7 +261,7 @@ class LLMClient:
                 model=self.model,
                 tokens_in=tokens_in,
                 tokens_out=tokens_out,
-                gpu="AMD Token Factory",
+                gpu="unknown",
             )
             return LLMResponse(
                 content=content,
@@ -305,7 +305,7 @@ class LLMClient:
             model=self.model,
             tokens_in=total_tokens_in,
             tokens_out=total_tokens_out,
-            gpu="AMD Token Factory",
+            gpu="unknown",
         )
         return LLMResponse(
             content=content2,
@@ -331,7 +331,7 @@ class LLMClient:
     async def _send_request(self, payload: dict[str, Any]) -> dict[str, Any]:
         """POSTs request to /chat/completions with retries and concurrency control."""
         url = "/chat/completions"
-        # Omit unsupported parameters on AMD Token Factory
+        # Omit unsupported parameters on configured LLM endpoint
         clean_payload = {
             k: v for k, v in payload.items() if k not in ("stop", "seed", "top_k")
         }
@@ -348,7 +348,7 @@ class LLMClient:
                         if k.lower().startswith("x-ratelimit-")
                     }
                     if rate_limit_headers:
-                        logger.info("AMD Token Factory rate limits: %s", rate_limit_headers)
+                        logger.info("configured LLM endpoint rate limits: %s", rate_limit_headers)
 
                     if response.status_code in (429, 500, 502, 503):
                         if attempt < max_tries:

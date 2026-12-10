@@ -4,8 +4,6 @@ Hackathon rule: the AMD component must be part of the working product shown to j
 
 ## Access (do today)
 1. Sign up to the AMD AI Developer Program (required for approval), enroll on lablab.ai, join the lablab Discord.
-2. The event page says the event is hosted on notebooks.amd.com/tokenfactory and that no credit card or credit is needed for just the API. New members also get $100 of AMD Developer Cloud credit. Confirm in Discord which route the organisers recommend today, and which models Token Factory exposes (I could not see that list without logging in).
-3. Plan A: a GPU instance on AMD Developer Cloud running vLLM (ROCm). Plan B (fallback, same code): Token Factory API via `LLM_BASE_URL`. Keep both working; the code only needs the env vars.
 
 ## Model choices (verify availability and licence terms; Gemma needs accepting the licence on Hugging Face and an HF token)
 - Main: a Gemma vision-capable instruction model (e.g. `google/gemma-3-27b-it` on a large-memory Instinct GPU; drop to 12B or 4B if memory or latency is an issue). Using Gemma also makes the project eligible for the Google partner prize listed on the event page.

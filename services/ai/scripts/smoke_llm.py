@@ -130,7 +130,7 @@ async def smoke_test() -> None:
     except Exception as exc:
         print("\n[!] Connection or extraction failed:")
         print(f"    {type(exc).__name__}: {exc}")
-        print("\nNote: Ensure your vLLM server on AMD ROCm or AMD Token Factory is running at:")
+        print("\nNote: Ensure your vLLM server on AMD ROCm or configured LLM endpoint is running at:")
         print(f"      {settings.LLM_BASE_URL}")
         print("      Or check your environment variables: LLM_BASE_URL, LLM_API_KEY, LLM_MODEL")
     finally:

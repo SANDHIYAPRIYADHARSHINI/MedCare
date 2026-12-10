@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # ruff: noqa: E501
-"""bench_latency.py — AMD Token Factory latency, throughput, and concurrency benchmark.
+"""bench_latency.py — configured LLM endpoint latency, throughput, and concurrency benchmark.
 
 Per hackathon specifications:
-- Concurrency scaling: --concurrency 1 2 4 8 only.
+- Concurrency scaling: configurable positive values.
 - 8 requests per tier by default.
 - 60 s cooldown between tiers to respect shared RPM limits.
 - Counts 429 Rate Limit responses per tier.
-- Queries GET /v1/usage before and after benchmark run.
-- Labeled: 'AMD Token Factory shared endpoint (rate limited), client-side latency'.
+- Labeled: 'Configured endpoint, client-side latency'.
 - Guarded summary: ONLY real runs may write eval/results/summary.json.
 - --dry-run uses FakeLLM simulation, prints 'DRY RUN, not real results',
   and writes NOTHING to summary.json.
@@ -44,7 +43,7 @@ from app.core.llm import LLMClient  # noqa: E402
 logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 logger = logging.getLogger("carebridge.eval.latency")
 
-ENDPOINT_LABEL = "AMD Token Factory shared endpoint (rate limited), client-side latency"
+ENDPOINT_LABEL = "Configured endpoint, client-side latency"
 
 
 @dataclass
@@ -52,7 +51,7 @@ class GpuTelemetrySample:
     timestamp: float
     gpu_utilization_pct: float
     vram_used_mb: float
-    device_name: str = "AMD Token Factory (Hosted)"
+    device_name: str = "unknown"
 
 
 class RocmSmiSampler:
@@ -64,7 +63,7 @@ class RocmSmiSampler:
         self._running = False
         self._thread: threading.Thread | None = None
         self._has_rocm_smi = shutil.which("rocm-smi") is not None
-        self._detected_device: str = "AMD Token Factory (Hosted)"
+        self._detected_device: str = "unknown"
 
     def start(self) -> None:
         self._running = True
@@ -106,12 +105,7 @@ class RocmSmiSampler:
                 except Exception:
                     pass
 
-            return GpuTelemetrySample(
-                timestamp=now,
-                gpu_utilization_pct=0.0,
-                vram_used_mb=0.0,
-                device_name="AMD Token Factory (Hosted)",
-            )
+            return None
 
         try:
             res = subprocess.run(
@@ -141,7 +135,7 @@ class RocmSmiSampler:
         if not self.samples:
             return {
                 "available": False,
-                "device_name": "AMD Token Factory (Hosted)",
+                "device_name": "unknown",
                 "avg_utilization_pct": 0.0,
                 "peak_utilization_pct": 0.0,
                 "avg_vram_mb": 0.0,
@@ -151,7 +145,7 @@ class RocmSmiSampler:
 
         utils = [s.gpu_utilization_pct for s in self.samples]
         vrams = [s.vram_used_mb for s in self.samples]
-        dev_name = self.samples[-1].device_name if self.samples else "AMD Token Factory (Hosted)"
+        dev_name = self.samples[-1].device_name if self.samples else "unknown"
 
         return {
             "available": True,
@@ -203,20 +197,6 @@ def calculate_percentiles(latencies: list[float]) -> tuple[float, float]:
     return round(sorted_l[idx_50], 1), round(sorted_l[idx_95], 1)
 
 
-async def fetch_token_factory_usage(settings: Settings) -> dict[str, Any] | None:
-    """Reads GET /v1/usage from AMD Token Factory."""
-    url = f"{settings.LLM_BASE_URL.rstrip('/')}/usage"
-    headers = {"Authorization": f"Bearer {settings.LLM_API_KEY}"}
-    try:
-        async with httpx.AsyncClient(timeout=15.0) as client:
-            resp = await client.get(url, headers=headers)
-            if resp.status_code == 200:
-                return resp.json()
-    except Exception as exc:
-        logger.warning("Failed to fetch AMD Token Factory usage from %s: %s", url, exc)
-    return None
-
-
 async def simulate_fake_request(is_stream: bool = False) -> tuple[float, int, float, bool]:
     """Simulates realistic fake LLM request latency and token output for dry runs."""
     start = time.perf_counter()
@@ -237,7 +217,7 @@ async def execute_real_request(
     prompt: str,
     is_stream: bool = False,
 ) -> tuple[float, int, float, bool]:
-    """Executes a real LLM request against the configured AMD Token Factory endpoint.
+    """Executes a real LLM request against the configured LLM endpoint.
 
     Returns (latency_ms, tokens_out, ttft_ms, is_429).
     """
@@ -381,7 +361,7 @@ def print_concurrency_table(
 
 
 async def main() -> None:
-    parser = argparse.ArgumentParser(description="CareBridge AI AMD Token Factory Latency and Concurrency Benchmark")
+    parser = argparse.ArgumentParser(description="CareBridge AI configured LLM endpoint Latency and Concurrency Benchmark")
     parser.add_argument(
         "--concurrency",
         type=int,
@@ -421,10 +401,8 @@ async def main() -> None:
 
     args = parser.parse_args()
 
-    # Enforce concurrency 1 2 4 8 only
-    for c in args.concurrency:
-        if c not in (1, 2, 4, 8):
-            parser.error(f"Invalid concurrency {c}. Only 1, 2, 4, 8 are permitted on AMD Token Factory.")
+    if any(c < 1 for c in args.concurrency):
+        parser.error("Concurrency values must be positive.")
 
     if args.dry_run:
         print("\n=======================================================")
@@ -435,18 +413,9 @@ async def main() -> None:
 
     settings = get_settings()
 
-    # Read GET /v1/usage before benchmark run
-    usage_before: dict[str, Any] | None = None
-    if not args.dry_run:
-        logger.info("Reading GET /v1/usage before benchmark run...")
-        usage_before = await fetch_token_factory_usage(settings)
-        if usage_before:
-            logger.info(
-                "AMD Token Factory usage before: rpm_limit=%s, daily_used_usd=%s, today_requests=%s",
-                usage_before.get("rpm_limit"),
-                usage_before.get("daily_cost_used_usd"),
-                usage_before.get("today", {}).get("requests"),
-            )
+    usage_before = None
+    usage_after = None
+    usage_delta = None
 
     # Start background GPU sampler
     sampler = RocmSmiSampler(interval=1.0)
@@ -459,7 +428,7 @@ async def main() -> None:
         for idx, c in enumerate(concurrency_list):
             if idx > 0 and args.cooldown > 0:
                 logger.info(
-                    "Cooldown for %.1fs between tiers to respect AMD Token Factory rate limits...",
+                    "Cooldown for %.1fs between tiers to respect configured LLM endpoint rate limits...",
                     args.cooldown,
                 )
                 await asyncio.sleep(args.cooldown)
@@ -475,24 +444,8 @@ async def main() -> None:
     finally:
         sampler.stop()
 
-    # Read GET /v1/usage after benchmark run
-    usage_after: dict[str, Any] | None = None
-    usage_delta: dict[str, Any] | None = None
-    if not args.dry_run:
-        logger.info("Reading GET /v1/usage after benchmark run...")
-        usage_after = await fetch_token_factory_usage(settings)
-        if usage_before and usage_after:
-            today_b = usage_before.get("today", {})
-            today_a = usage_after.get("today", {})
-            usage_delta = {
-                "requests_delta": (today_a.get("requests", 0) - today_b.get("requests", 0)),
-                "tokens_delta": (today_a.get("total_tokens", 0) - today_b.get("total_tokens", 0)),
-                "cost_delta_usd": round(today_a.get("cost", 0.0) - today_b.get("cost", 0.0), 6),
-            }
-            logger.info("AMD Token Factory usage delta: %s", usage_delta)
-
     gpu_telemetry = sampler.get_summary()
-    gpu_name = "hosted on AMD Token Factory"
+    gpu_name = gpu_telemetry.get("device_name", "unknown")
 
     print_concurrency_table(benchmark_points, gpu_name, ENDPOINT_LABEL)
 
@@ -563,7 +516,7 @@ async def main() -> None:
 
         with open(summary_path, "w", encoding="utf-8") as f:
             json.dump(summary_data, f, indent=2)
-        logger.info("Updated %s with live AMD Token Factory benchmark metrics", summary_path)
+        logger.info("Updated %s with live configured LLM endpoint benchmark metrics", summary_path)
 
 
 if __name__ == "__main__":

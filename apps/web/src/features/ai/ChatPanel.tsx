@@ -161,8 +161,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
         } else if (err.code === "model_unavailable" || err.status === 503) {
           text =
             language === "ta"
-              ? "செயற்கை நுண்ணறிவு மாதிரி தற்போது கிடைக்கவில்லை. AMD Token Factory அமைப்பைச் சரிபார்க்கவும்."
-              : "AI model is currently not available. Please verify the model configuration on AMD Token Factory.";
+              ? "செயற்கை நுண்ணறிவு மாதிரி தற்போது கிடைக்கவில்லை. configured LLM endpoint அமைப்பைச் சரிபார்க்கவும்."
+              : "AI model is currently not available. Please verify the model configuration for the configured LLM endpoint.";
         } else if (err.code === "service_timeout" || err.status === 504) {
           text =
             language === "ta"

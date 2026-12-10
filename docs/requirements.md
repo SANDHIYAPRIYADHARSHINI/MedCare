@@ -66,7 +66,6 @@ Time reality: today is Oct 15, deadline Oct 18. Scope is deliberately smaller th
 | AM-5 | M | Chat eval: 40 questions (supported, unsupported, red-flag) | Groundedness, unsupported rate, escalation recall |
 | AM-6 | S | Model-size trade-off table (e.g. 4B / 12B / 27B): accuracy vs latency | One chart for the deck |
 | AM-7 | M | `/v1/health` and `/v1/metrics/benchmark` feed a live "Running on AMD" panel in the UI | Shows model, GPU name, last benchmark |
-| AM-8 | M | Fallback: same code works against AMD Token Factory by env var | Documented |
 
 ## G. Non-functional
 - p95 extraction < 15 s, chat < 6 s (non-stream) on the demo hardware.

@@ -2,7 +2,7 @@
 
 > **AMD Developer Hackathon ACT III (lablab.ai)**  
 > **Track 2: Health and Wellbeing**  
-> *Hardware Acceleration: LLM on AMD Token Factory (hosted) with ROCm™ infrastructure, OCR & embeddings on Host CPU*
+> *Hardware Acceleration: LLM on configured LLM endpoint with ROCm™ infrastructure, OCR & embeddings on Host CPU*
 
 MedCare bridges patient health literacy, clinical safety, and accessibility. It digitizes paper prescriptions (supporting both English and Tamil), verifies extracted dosages against deterministic clinical safety gates, and provides a citation-grounded conversational assistant that empowers patients while keeping healthcare professionals firmly in the loop.
 
@@ -16,7 +16,7 @@ MedCare follows a strictly decoupled, stateless architecture. The AI service per
 flowchart TD
     subgraph Client["Frontend (apps/web)"]
         UI["React + TypeScript (Vite)\nPrescription Review & Chatbot UI"]
-        AmdPanel["Under the Hood Drawer\n(AMD Token Factory Telemetry)"]
+        AmdPanel["Under the Hood Drawer\n(LLM Telemetry)"]
     end
 
     subgraph Backend["Main Backend (Member 2)"]
@@ -39,8 +39,8 @@ flowchart TD
         LLMClientCore["LLM Client with Rate-Limit & Backoff Gate\n(app/core/llm.py)"]
     end
 
-    subgraph AMDCloud["AMD Token Factory (Hosted Cloud)"]
-        TokenFactory["Gemma-4-31B-IT /chat/completions\nHosted on AMD Infrastructure"]
+    subgraph AMDCloud["Configured LLM endpoint"]
+        LLMEndpoint["Gemma /chat/completions\nvLLM on AMD ROCm"]
     end
 
     UI -->|REST / SSE| API
@@ -52,14 +52,14 @@ flowchart TD
     Gateway --> Embeddings
     Gateway --> SafetyGuards
     SafetyGuards --> LLMClientCore
-    LLMClientCore --> TokenFactory
+    LLMClientCore --> LLMEndpoint
 ```
 
 ### Technology Stack & Hardware Acceleration
 
 | Component | Technology | Target Hardware | Purpose |
 |---|---|---|---|
-| **Vision & LLM** | Gemma 4 (`Gemma-4-31B-IT`) | **AMD Token Factory (Hosted)** | Prescription structured extraction & grounded conversational reasoning |
+| **Vision & LLM** | Gemma 4 (`Gemma-4-31B-IT`) | **Configured LLM endpoint** | Prescription structured extraction & grounded conversational reasoning |
 | **Retrieval Engine** | In-Memory Keyword / N-Gram Matching | **Host CPU** | In-memory search over prescription lines & patient leaflets (bge-m3 not loaded) |
 | **OCR Pipeline** | Tesseract OCR (`eng` + `tam`) | **Host CPU** | Text line tokenization, confidence scoring, and bounding box geometry |
 | **Safety Engine** | Pure Python / Pydantic v2 | **Host CPU** | Deterministic evidence verification, red-flag routing, citation filtering |
@@ -74,11 +74,11 @@ You can launch MedCare locally in less than 10 minutes using either **Mock Mode*
 ### Prerequisites
 - Docker & Docker Compose
 - Node.js (v18+) & npm (for web frontend)
-- *For ROCm GPU execution*: AMD Instinct GPU with ROCm drivers (`/dev/kfd`, `/dev/dri`) or access to AMD Developer Cloud / Token Factory.
+- *For ROCm GPU execution*: AMD Instinct GPU with ROCm drivers (`/dev/kfd`, `/dev/dri`) or access to AMD Developer Cloud.
 
 ---
 
-### Option A: Instant Run via Docker Compose (Mock Mode, Zero GPU Needed)
+### Instant Run via Docker Compose (Mock Mode, Zero GPU Needed)
 
 Mock Mode returns realistic, synthetically validated fixtures identical in shape to real ROCm model outputs.
 
@@ -130,34 +130,6 @@ Mock Mode returns realistic, synthetically validated fixtures identical in shape
    npm run dev
    ```
    *Open `http://localhost:5173` in your browser. You can immediately upload sample prescriptions from `apps/web/public/` (e.g. `rx_demo_001.png`), review extracted medicines, and test grounded chat.*
-
----
-
-### Option B: Run with AMD Token Factory (Hosted Endpoint)
-
-To run inference against the hosted AMD Token Factory:
-
-1. **Configure AMD Token Factory in `services/ai/.env`:**
-   ```bash
-   MOCK_MODE=false
-   LLM_BASE_URL=https://developer.amd.com.cn/radeon/api/v1
-   LLM_API_KEY=your_amd_token_factory_key
-   LLM_MODEL=Gemma-4-31B-IT
-   LLM_MAX_CONCURRENCY=3
-   ```
-
-2. **Run AI Service:**
-   ```bash
-   cd services/ai
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-
-   uvicorn app.main:app --host 0.0.0.0 --port 8100 --reload
-   ```
-
-3. **Verify AMD Telemetry:**
-   Visit `http://localhost:8100/v1/health` or press `.` in the web interface to open the **Under the hood** drawer and inspect live AMD Token Factory status and client-side latency.
 
 ---
 

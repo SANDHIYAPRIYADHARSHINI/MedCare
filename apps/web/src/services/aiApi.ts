@@ -134,7 +134,7 @@ export async function extractPrescription(
       (code === "service_not_reachable"
         ? "MedCare extraction service is not reachable. Please verify the AI service is running at http://127.0.0.1:8100."
         : code === "model_unavailable"
-        ? "AI model is currently not available. Please verify the model configuration on AMD Token Factory."
+        ? "AI model is currently not available. Please verify the model configuration for the configured LLM endpoint."
         : code === "service_timeout"
         ? "MedCare extraction timed out. Please retry with a clearer photo or enter details manually."
         : `Extraction failed with status ${res.status}`);
@@ -253,7 +253,7 @@ export async function sendChatMessage(
       (code === "service_not_reachable"
         ? "MedCare service is not reachable. Please verify the AI service is running at http://127.0.0.1:8100."
         : code === "model_unavailable"
-        ? "AI model is currently not available. Please verify the model configuration on AMD Token Factory."
+        ? "AI model is currently not available. Please verify the model configuration for the configured LLM endpoint."
         : code === "service_timeout"
         ? "MedCare chat companion timed out waiting for model response."
         : `Chat request failed with status ${res.status}`);
@@ -371,7 +371,7 @@ export async function getAiHealth(): Promise<{
       return {
         status: data.status || "ok",
         model: data.model || "Gemma-4-31B-IT",
-        gpu: data.gpu || "AMD Token Factory",
+        gpu: data.gpu || "unknown",
         stt_model: data.stt_model,
         embed_model: data.embed_model,
         embedder: data.embedder,
@@ -393,7 +393,7 @@ export async function getAiHealth(): Promise<{
       return {
         status: data.status || "ok",
         model: data.model || "Gemma-4-31B-IT",
-        gpu: data.compute_location || data.gpu || "AMD Token Factory",
+        gpu: data.compute_location || data.gpu || "unknown",
         stt_model: data.stt_model,
         embed_model: data.embed_model,
         embedder: data.embedder,
@@ -409,7 +409,7 @@ export async function getAiHealth(): Promise<{
   return {
     status: "offline",
     model: "Gemma-4-31B-IT (Offline Fallback)",
-    gpu: "AMD Token Factory",
+    gpu: "unknown",
     stt_model: "not configured",
     embed_model: "keyword matching (bge-m3 not loaded)",
     is_connected: false,

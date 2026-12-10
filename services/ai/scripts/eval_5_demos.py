@@ -30,7 +30,7 @@ def run_evaluation():
     print("=" * 80)
     print("CareBridge AI: Live Extraction on 5 Demo Prescriptions via POST /v1/prescriptions/extract")
     print("Endpoint: POST /v1/prescriptions/extract")
-    print("LLM Provider: AMD Token Factory (Gemma-4-31B-IT)")
+    print("LLM Provider: configured LLM endpoint (Gemma-4-31B-IT)")
     print("=" * 80)
 
     all_results = {}

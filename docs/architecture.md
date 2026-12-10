@@ -73,7 +73,7 @@ Field { value: string|null, raw: string|null, status: "found"|"missing"|"unclear
 ## Config (env)
 ```
 MOCK_MODE=false
-LLM_BASE_URL=http://localhost:8000/v1      # vLLM on AMD, or Token Factory
+LLM_BASE_URL=http://localhost:8000/v1      # vLLM on AMD, or configured LLM endpoint
 LLM_API_KEY=local
 LLM_MODEL=google/gemma-3-27b-it            # use the Gemma vision model that vLLM-ROCm supports
 WHISPER_MODEL=openai/whisper-large-v3-turbo

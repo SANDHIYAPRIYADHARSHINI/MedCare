@@ -15,10 +15,10 @@ Cut or stub: real QR hospital systems (use signed JSON in QR, SHOULD only), serv
 Member 2 equivalent cuts: PostgreSQL slot logic stays simple, map uses 8–10 synthetic hospitals, one demo patient + one caregiver.
 
 ## Day 1 — Thu 15 Oct: unblock everything
-- [ ] AMD AI Developer Program signup, lablab enroll, Discord, confirm Token Factory vs Developer Cloud route (30 min)
+- [ ] AMD AI Developer Program signup, lablab enroll, Discord, confirm Developer Cloud access (30 min)
 - [ ] Repo skeleton, `AGENTS.md` + docs committed, Antigravity opened on the repo (30 min)
 - [ ] Send `api-contract.md` to Member 2 and agree it. Commit fixtures + `MOCK_MODE` endpoints (2 h). Member 2 can now build UI.
-- [ ] Bring vLLM up on AMD (or Token Factory) and get one Gemma vision call returning (2–3 h; if stuck >90 min, switch to Token Factory and keep going)
+- [ ] Bring vLLM up on AMD and get one Gemma vision call returning (2–3 h)
 - [ ] `generate_synthetic.py`: first 10 prescriptions + ground truth
 - [ ] Extraction MVP: OCR → VLM → schema JSON for one prescription
 End of day gate: one real extraction from a synthetic prescription through the API on AMD.
@@ -61,9 +61,9 @@ End of day gate: hero flow steps 1–7 work end to end on the AMD backend.
 ## Risks
 | Risk | Mitigation |
 |---|---|
-| ROCm/vLLM setup eats day 1 | Token Factory fallback behind the same env vars; ask in Discord early |
+| ROCm/vLLM setup eats day 1 | Ask in Discord early and prepare a recorded run |
 | Gemma gated access delay | Request HF access now; have a second open vision model ready |
 | Tamil OCR quality | Lean on the VLM + image; evidence gate downgrades instead of guessing; evaluate honestly |
 | Member 2 integration late | Mock mode and fixtures today |
-| Demo instance dies | Recorded video made on real hardware; second warm run; keep Token Factory fallback |
+| Demo instance dies | Recorded video made on real hardware; second warm run |
 | Overclaiming | Report n and "synthetic" next to every metric |
