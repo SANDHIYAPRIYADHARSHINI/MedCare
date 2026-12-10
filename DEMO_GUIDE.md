@@ -1,8 +1,8 @@
-# CareBridge AI — Hackathon Demonstration Guide (Member 2)
+# CareBridge AI — demo Demonstration Guide
 
-> **AMD Developer Hackathon ACT III (lablab.ai)**  
-> **Track 2: Health and Wellbeing**  
-> **Member 2 Scope:** Patient Journey, Caregiver Access Control, Medication Reminders, Unified Health Timeline, Hospital Finder & Capacity Monitoring, Appointment Booking, and AI API Client Integration.
+> **CareBridge AI**
+> **Health and Wellbeing**
+> **the backend Scope:** Patient Journey, Caregiver Access Control, Medication Reminders, Unified Health Timeline, Hospital Finder & Capacity Monitoring, Appointment Booking, and AI API Client Integration.
 
 ---
 
@@ -10,7 +10,7 @@
 
 1. **Non-Diagnostic & Advisory Only:** CareBridge AI is an assistive healthcare coordination platform. It **never diagnoses illnesses, never prescribes medications, and never alters prescribed dosages**. All health advice is grounded in user-provided documents or qualified physician consultations.
 2. **100% Synthetic Demo Data:** All patient records, doctor names, medical histories, and prescription images used in tests and live demonstrations are **completely synthetic and fictitious**. No real patient data or personally identifiable information (PII) is stored or processed.
-3. **Simulated Hospital Telemetry:** Hospital crowd levels, ICU occupancy, bed counts, and emergency department wait times are **clearly labeled as `Simulated` or `Verified Synthetic`** to ensure hackathon judges and demo viewers understand these are live simulations for demonstration purposes only.
+3. **Simulated Hospital Telemetry:** Hospital crowd levels, ICU occupancy, bed counts, and emergency department wait times are **clearly labeled as `Simulated` or `Verified Synthetic`** to ensure demo viewers understand these are live simulations for demonstration purposes only.
 
 ---
 
@@ -27,7 +27,7 @@ The platform includes pre-seeded demo accounts with one-click sign-in buttons on
 
 ---
 
-## 🚀 End-to-End Hackathon Demonstration Flow
+## 🚀 End-to-End demo Demonstration Flow
 
 Follow this 7-step walkthrough to demonstrate the complete patient and caregiver journey:
 
@@ -51,7 +51,7 @@ Follow this 7-step walkthrough to demonstrate the complete patient and caregiver
 
 ---
 
-### Step 2: Patient Views Prescription Data (Member 1 AI Integration)
+### Step 2: Patient Views Prescription Data (AI Integration)
 - **Action:**
   1. Navigate to the **"AI Health Assistant"** tab (`/ai`).
   2. Notice the **AMD ROCm Hardware Telemetry Badge** displaying model inference hardware (e.g., `AMD Instinct MI300X (ROCm 6.2)` or `Mock ROCm Mode`).

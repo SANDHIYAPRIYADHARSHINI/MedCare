@@ -1,5 +1,5 @@
 /**
- * Backend Data Models & Types for Member 2 Services
+ * Backend Data Models & Types for the backend Services
  * Covering User Auth, Caregiver Permissions, Reminders, Timeline, Hospitals, Appointments, and Audit
  */
 

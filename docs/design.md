@@ -1,4 +1,4 @@
-# design.md — UI rules (applies to Member 1's components and the whole app)
+# design.md — UI rules (applies to the AI service's components and the whole app)
 
 Source: Eka's "AI slop" checklists (screenshots) + pre-launch checklist, adapted to a patient-facing health app.
 
@@ -12,7 +12,7 @@ Harsh/rainbow/neon gradients, purple-and-black, pastel-default palettes, pure wh
 - **Skeleton loaders** for OCR/LLM waits, plus a progress narrative ("Reading the page", "Checking each field against the text") instead of a spinner.
 - **Privacy policy, Terms, 404, error pages** exist (health data!). Footer: "Synthetic demo data. Not medical advice."
 - Alt text on every image; full keyboard navigation; visible focus rings; `lang="ta"` on Tamil text.
-- Meta title/description + Open Graph image on the public landing page only (the app itself is behind login; SSR/sitemap/robots/schema/301s from the launch list are NOT needed for a hackathon SPA, skip them).
+- Meta title/description + Open Graph image on the public landing page only (the app itself is behind login; SSR/sitemap/robots/schema/301s from the launch list are NOT needed for a demo SPA, skip them).
 - Simple working feedback/contact form or mailto in the footer.
 
 ## Tokens (starting point, tune on realtimecolors.com for contrast ≥ 4.5:1, check Tamil text too)
@@ -39,7 +39,7 @@ Icons: one consistent set (Phosphor or Tabler, not default Lucide look), used sp
 - Emergency: full-screen danger panel, one big call button
 Never rely on color alone: always icon + text.
 
-## Libraries: what to use from the list (Member 2 owns the shell; use only what earns its place)
+## Libraries: what to use from the list (the backend owns the shell; use only what earns its place)
 | Library | Use? | Why |
 |---|---|---|
 | **21st.dev** | YES (main source) | shadcn/Radix-style copy-paste components: forms, dialogs, tabs, command palette, upload dropzone. Restyle with our tokens |
@@ -52,10 +52,10 @@ Never rely on color alone: always icon + text.
 | Barba.js | Skip | Page transitions for multi-page HTML sites, not a React SPA |
 | Manus.im | Skip | An agent product, not a UI library |
 | Bklit | Skip unless verified | Unsure it fits; use Recharts for the benchmark chart |
-Components Member 1 builds: `PrescriptionReview` (image left with zoom + line highlight, medicine cards right), `ChatPanel` (citations as small chips that highlight the source), `VoiceButton` (hold or tap to record, waveform, confirm-transcript step), `AmdPanel` (model, GPU, p50/p95, tokens/s, accuracy; real numbers from `/v1/metrics/benchmark`).
+Components the AI service builds: `PrescriptionReview` (image left with zoom + line highlight, medicine cards right), `ChatPanel` (citations as small chips that highlight the source), `VoiceButton` (hold or tap to record, waveform, confirm-transcript step), `AmdPanel` (model, GPU, p50/p95, tokens/s, accuracy; real numbers from `/v1/metrics/benchmark`).
 
 ## Screens for the hero flow
-1. Upload (dropzone + "Use a sample synthetic prescription" button, important for judges)
+1. Upload (dropzone + "Use a sample synthetic prescription" button, useful for demonstrations)
 2. Review (split view, flags, confirm button disabled until flagged fields acknowledged)
 3. Ask (chat + voice, language toggle EN / தமிழ்)
 4. Emergency (L3)

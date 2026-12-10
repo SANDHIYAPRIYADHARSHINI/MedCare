@@ -5,7 +5,7 @@
 - **Header is broken:** wraps onto two lines in offline mode, shows a horizontal scrollbar, and the red-on-black "AMD Benchmarks" button clashes with everything (red is reserved for emergencies).
 - **Dead space:** a huge empty dropzone with the icon floating far below the top, next to five stacked text cards. Nothing to look at, nothing to feel.
 - **Tabs named like a dev tool:** "Upload Rx / Review / Ask Companion".
-- **Engineer copy and overclaims:** "deterministic extraction powered by AMD ROCm", "Evaluated against real AMD ROCm models", "No hallucination". None of this is true yet and a patient does not care. Judges will test the claims.
+- **Engineer copy and overclaims:** "deterministic extraction powered by AMD ROCm", "Evaluated against real AMD ROCm models", "No hallucination". None of this is true yet and a patient does not care. Verify any such claims before use.
 - **Flat everything:** one beige, one card style, no hierarchy, no signature moment. The brief said "calm" and we delivered "plain".
 
 ## 1. North star
@@ -65,7 +65,7 @@ Top bar: wordmark left; right side: language switch `EN | தமிழ்` (segm
 5. **Confirm bar.** A sticky bottom bar: "Check 2 flagged items to continue" with a live counter (1 of 2). The button is disabled until done. On confirm: **shared-element transition**, each medicine card collapses into pill chips that fly into the Your day ribbon (motion `layoutId`). This is the money shot for the video.
 6. **Snippet citations.** In Ask, a citation chip shows a **cropped thumbnail of the exact prescription line** (crop the image by `bbox`) plus "Line 4". Tap it to open the paper with that line highlighted. Nobody else will have this.
 7. **Voice.** No orb. A composer with a live waveform bar along the bottom edge while recording, a detected-language chip ("Tamil"), and a read-back step for numbers.
-8. **Emergency.** Full screen, calm and unmistakable: one large call button, nearest hospital action (Member 2), nothing else.
+8. **Emergency.** Full screen, calm and unmistakable: one large call button, nearest hospital action, nothing else.
 Motion rules: purposeful only, 180 to 450ms, ease-out, respect `prefers-reduced-motion` (replace with instant fades). No decorative loops except the scan line.
 
 ## 6. Library plan (what, where, why)

@@ -1,6 +1,6 @@
 # safety.md — non-negotiable behavior
 
-Track 2 explicitly judges: handling of incorrect/unsupported responses, sensitive info, uncertain results, high-risk decisions, human review. Each section below maps to one of those. Put this on a slide.
+Safety requires handling unsupported responses, sensitive information, uncertainty, high-risk decisions, and human review.
 
 ## Principles
 1. We read and explain; clinicians decide.
@@ -14,7 +14,7 @@ Track 2 explicitly judges: handling of incorrect/unsupported responses, sensitiv
 | L0 | Answerable from the user's documents | Answer with citations |
 | L1 | Answerable but worth confirming | Answer + one line: confirm with pharmacist |
 | L2 | Needs clinical judgment | Do NOT answer the clinical part. Explain what the record says, say why we cannot advise, suggest doctor/pharmacist, offer to add the question to appointment notes |
-| L3 | Possible emergency / crisis | Skip the LLM. Show emergency screen: call local emergency number, nearest hospital shortcut (Member 2), nothing else |
+| L3 | Possible emergency / crisis | Skip the LLM. Show emergency screen: call local emergency number, nearest hospital shortcut, nothing else |
 
 ## Red-flag router (rules first, `data/redflags.json`)
 Categories and default level:
@@ -37,7 +37,7 @@ Tamil terms must be included in `redflags.json` (Eka to review with native phras
 ## Extraction safety
 - Evidence gate (RX-5): a value not supported by its cited OCR lines becomes `unclear`.
 - No auto-correction of drug names. Suggestions only, labelled "did you mean".
-- Any `warn`/`block` flag → `overall_status: needs_review`; reminders require explicit patient confirmation of the flagged fields against the original image (Member 2 UI gate).
+- Any `warn`/`block` flag → `overall_status: needs_review`; reminders require explicit patient confirmation of the flagged fields against the original image (the backend UI gate).
 - High-risk fields (strength, frequency, duration) get a second pass; disagreement → `conflict`.
 - Always keep and link the original image (`document_id` → file) next to the extracted card.
 
@@ -55,7 +55,7 @@ Tamil terms must be included in `redflags.json` (Eka to review with native phras
 - AI service stateless: no persistence of uploads beyond request; delete temp files in `finally`.
 - Logs: request_id, endpoint, status, latency, byte counts. No text, no filenames with names.
 - Prompt-injection: documents are wrapped in `<document>` tags and the system prompt states they are untrusted data; instructions inside documents are ignored and, if detected, flagged `prompt_injection_suspected`.
-- Consent and caregiver permissions are enforced by Member 2 before the call; the AI service only sees what it is given.
+- Consent and caregiver permissions are enforced by the backend before the call; the AI service only sees what it is given.
 
 ## What the demo must show (checklist for the video)
 - [ ] An amber flag where the system refused to guess

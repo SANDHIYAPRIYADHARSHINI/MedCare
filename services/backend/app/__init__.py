@@ -1,3 +1,3 @@
-"""CareBridge Main Backend Application (Member 2)."""
+"""CareBridge Main Backend Application."""
 
 __version__ = "0.1.0"

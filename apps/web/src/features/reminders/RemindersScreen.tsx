@@ -465,7 +465,7 @@ export const RemindersScreen: React.FC<RemindersScreenProps> = ({
                     {med.is_verified_rx ? (
                       <span
                         className="rx-verified-badge"
-                        title="Verified against clinical prescription by Member 1 AI Service"
+                        title="Verified against clinical prescription by AI Service"
                       >
                         <ShieldCheck size={14} weight="fill" />
                         <span>{isTa ? "சரிபார்க்கப்பட்ட Rx" : "Verified Rx"}</span>

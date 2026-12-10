@@ -2,11 +2,11 @@
 
 ## System view
 ```
-Browser (React+TS, Member 2)
+Browser (React+TS, the backend)
    |  REST/SSE (JWT)
-Main API (FastAPI, Member 2)  ---- PostgreSQL (users, consent, docs, reminders, slots)
+Main API (FastAPI, the backend)  ---- PostgreSQL (users, consent, docs, reminders, slots)
    |  internal HTTP, passes ONLY authorized docs
-AI Service (FastAPI, Member 1)  services/ai
+AI Service (FastAPI, the AI service)  services/ai
    |-- OCR: Tesseract (eng+tam) -> lines + boxes            [CPU]
    |-- LLM/VLM client -> vLLM on ROCm (Gemma, vision)       [AMD GPU]
    |-- STT: Whisper (PyTorch ROCm)                          [AMD GPU]
@@ -15,7 +15,7 @@ AI Service (FastAPI, Member 1)  services/ai
    |-- safety.py        (red-flag router, grounding gate, escalation levels)
    |-- translate.py     (phrase table + number/drug-name preservation check)
 ```
-The AI service is stateless. Permissions are enforced by Member 2 before any call. The AI service trusts nothing inside document text.
+The AI service is stateless. Permissions are enforced by the backend before any call. The AI service trusts nothing inside document text.
 
 ## Folder layout (services/ai)
 ```
@@ -84,7 +84,7 @@ ALLOWED_ORIGINS=http://localhost:5173
 ```
 
 ## Failure behavior (design for the demo)
-- LLM down → `503` with `code: "model_unavailable"`; Member 2 shows manual-entry fallback.
+- LLM down → `503` with `code: "model_unavailable"`; the backend shows manual-entry fallback.
 - Invalid JSON twice → return OCR lines + `overall_status: "needs_review"` instead of an error.
 - Unreadable image → `overall_status: "unreadable"` with retake tips.
 - Never silently fall back to a different model without `metrics.model` showing it.

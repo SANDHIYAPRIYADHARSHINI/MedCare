@@ -2,7 +2,7 @@
 # ruff: noqa: E501
 """bench_latency.py — configured LLM endpoint latency, throughput, and concurrency benchmark.
 
-Per hackathon specifications:
+Per demo specifications:
 - Concurrency scaling: configurable positive values.
 - 8 requests per tier by default.
 - 60 s cooldown between tiers to respect shared RPM limits.

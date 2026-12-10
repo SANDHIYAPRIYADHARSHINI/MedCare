@@ -1,4 +1,4 @@
-# requirements.md — Member 1 scope (services/ai)
+# requirements.md — the AI service scope (services/ai)
 
 Priority: **M** = must ship by Oct 17 night, **S** = should, **C** = could (only if M and S are done and green). Anything not listed is cut.
 Time reality: today is Oct 15, deadline Oct 18. Scope is deliberately smaller than the original brief.
@@ -29,7 +29,7 @@ Time reality: today is Oct 15, deadline Oct 18. Scope is deliberately smaller th
 | CH-6 | M | Escalation object `{required, level L0–L3, reason, suggested_contact}` | See safety.md |
 | CH-7 | M | English and Tamil answers | Reply language = user language unless overridden |
 | CH-8 | S | SSE streaming | `/v1/chat/stream` |
-| CH-9 | S | "Add this question to my next appointment" payload returned for Member 2 | `suggested_actions[]` |
+| CH-9 | S | "Add this question to my next appointment" payload returned for the backend | `suggested_actions[]` |
 
 ## C. Voice
 | ID | P | Requirement | Acceptance |
@@ -73,7 +73,7 @@ Time reality: today is Oct 15, deadline Oct 18. Scope is deliberately smaller th
 - Public GitHub repo, MIT-compatible license, README that runs, no keys committed.
 - Works with `MOCK_MODE=true` on a laptop with no GPU.
 
-## H. Shared with Member 2 (agree TODAY)
+## H. Shared with the backend (agree TODAY)
 - Contract in `docs/api-contract.md` frozen by end of Oct 15 (changes only via changelog).
-- Member 2 stores documents and passes them in; Member 2 enforces permission before calling the AI service.
-- Member 1 delivers three UI components for the hero flow inside `apps/web/src/features/ai/`: `PrescriptionReview`, `ChatPanel`, `VoiceButton`, plus `AmdPanel`. Member 2 owns the shell, routing, and design tokens.
+- the backend stores documents and passes them in; the backend enforces permission before calling the AI service.
+- the AI service delivers three UI components for the hero flow inside `apps/web/src/features/ai/`: `PrescriptionReview`, `ChatPanel`, `VoiceButton`, plus `AmdPanel`. the backend owns the shell, routing, and design tokens.

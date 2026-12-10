@@ -27,8 +27,8 @@ Setup: open the repo folder in Antigravity, make sure `AGENTS.md` and `docs/` ar
 ## P7 — Evals and benchmarks
 "Implement eval/run_extraction_eval.py, run_chat_eval.py, bench_latency.py for extraction, chat safety, and latency evaluation. Save JSON under eval/results and generate summary.json plus a markdown table. Sample GPU stats from rocm-smi once per second during runs."
 
-## P8 — UI components (coordinate with Member 2's shell)
+## P8 — UI components (coordinate with the web application's shell)
 "In `apps/web/src/features/ai/` build PrescriptionReview, ChatPanel, VoiceButton, AmdPanel following docs/design.md exactly (tokens, fonts, status language, skeleton loaders, motion with reduced-motion support, no items from the anti-slop list). Use the fixtures first, then the live API. Use the browser agent to screenshot each state and compare with design.md."
 
 ## P9 — Polish and release
-"Write README with a 10-minute AMD run guide, docker compose, licence (MIT), architecture diagram, results table from summary.json, and a Safety section mapped to the five Track 2 safety questions. Audit the repo for secrets and PHI. List anything unverified."
+"Write README with a 10-minute AMD run guide, docker compose, licence (MIT), architecture diagram, results table from summary.json, and a Safety section mapped to the five care safety questions. Audit the repo for secrets and PHI. List anything unverified."

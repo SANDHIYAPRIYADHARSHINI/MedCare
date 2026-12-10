@@ -30,7 +30,7 @@ logger = logging.getLogger("carebridge.backend")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Lifespan context manager for database initialization and cleanup."""
-    logger.info("Starting up CareBridge Main Backend (Member 2)...")
+    logger.info("Starting up CareBridge Main Backend...")
     await init_db()
     yield
     logger.info("Shutting down CareBridge Main Backend...")

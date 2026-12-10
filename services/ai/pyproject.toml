@@ -1,7 +1,7 @@
 [project]
 name = "carebridge-ai"
 version = "0.1.0"
-description = "CareBridge AI Service for AMD Developer Hackathon ACT III"
+description = "CareBridge AI Service for CareBridge AI"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -551,7 +551,7 @@ button:disabled {
 }
 
 /* ==========================================================================
-   Member 2 Navigation & Role Switcher
+   the backend Navigation & Role Switcher
    ========================================================================== */
 .role-segmented-switch {
   display: inline-flex;
