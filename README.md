@@ -285,3 +285,5 @@ This project is licensed under the [MIT License](LICENSE).
 ### Interface
 
 The patient interface uses a charcoal navigation shell with teal and coral accents, inspired by the supplied visual reference. Existing prescription, chat, and care flows remain available. The local frontend uses synthetic AI fixtures by default; start the Python services separately for connected backend functionality.
+
+Use the sun/moon button in the app header to switch between dark and light modes. The preference is saved in this browser. AI language support is currently available for English and Tamil; the interface indicates when support for a selected language is still being developed.

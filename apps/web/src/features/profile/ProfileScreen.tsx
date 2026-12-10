@@ -303,7 +303,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                 }}
               >
                 <WarningCircle size={16} weight="bold" />
-                <span>This language is not currently supported by the AI service.</span>
+                <span>AI support for this language is not available yet. We are working on it.</span>
               </div>
             )}
 

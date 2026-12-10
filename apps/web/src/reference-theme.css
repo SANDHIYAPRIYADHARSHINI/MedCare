@@ -68,3 +68,34 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .today-header { padding: 1.25rem; }
   .login-top-bar { padding-inline: 1rem; }
 }
+.theme-toggle { width:36px; height:36px; display:inline-flex; align-items:center; justify-content:center; padding:0; border:1px solid #4a5a54; border-radius:10px; color:#e6f0e9; background:transparent; }
+.theme-toggle:hover { background:#34453f; }
+.app-top-bar .patient-avatar { display:inline-flex; align-items:center; justify-content:center; padding:0; flex:0 0 36px; width:36px; height:36px; cursor:pointer; }
+:root[data-theme="dark"] {
+  color-scheme:dark; --canvas:#171d1b; --paper:#171d1b; --card:#232c28; --card-elevated:#2b3731;
+  --hairline:#43554b; --border:#43554b; --ink:#f0f5f1; --ink-soft:#c3d1c8; --ink-muted:#a6b9ad;
+  --primary:#87d5be; --primary-hover:#a5e4d1; --primary-ink:#132d24; --primary-subtle:#28473c;
+  --ok:#a1e5c6; --ok-bg:#214c3d; --warn:#ffda96; --warn-bg:#4c381d; --warn-border:#98733d;
+  --danger:#ffb4a9; --danger-bg:#522b28; --unclear:#c7d3cb; --unclear-bg:#36423c;
+}
+[data-theme="dark"] body, [data-theme="dark"] .app-container { background:#171d1b; }
+[data-theme="dark"] .feature-viewport { background:#1b2420; }
+[data-theme="dark"] .today-header { background:#29473b; }
+[data-theme="dark"] .day-ribbon-card { background:#242f29; border-color:#405149; box-shadow:none; }
+[data-theme="dark"] .time-slot-column { background:#1b2420; border-color:#41534a; }
+[data-theme="dark"] .empty-slot-indicator { background:#28362e; }
+[data-theme="dark"] .slot-badge.morning .slot-badge-left svg { color:#ff967e; }
+[data-theme="dark"] .slot-badge.night .slot-badge-left svg { color:#a2dcc8; }
+[data-theme="dark"] .load-sample-btn { background:#a8dac9; color:#102b21; border-color:#a8dac9; }
+[data-theme="dark"] .load-sample-btn:hover { background:#c3eade; color:#102b21; }
+[data-theme="dark"] .pill-chip.pill-chip-taken { background:#28483b; border-color:#588d74; }
+[data-theme="dark"] .login-card { border-color:#43554b; }
+[data-theme="dark"] .login-brand-wordmark, [data-theme="dark"] .login-privacy-link { color:#f6f8f5; }
+@media (max-width:768px) { .theme-toggle { width:34px; height:34px; flex-shrink:0; } }
+[data-theme="dark"] .today-container .section-title { color: #f0f5f1; }
+[data-theme="dark"] .patient-dashboard { --surface:#27332d; --border-subtle:#43554b; --text-primary:#f0f5f1; --text-secondary:#c3d1c8; --teal-accent:#9bdfca; }
+[data-theme="dark"] .dashboard-welcome-banner { background:#29473b; }
+[data-theme="dark"] .welcome-badge { background:#375b4c; color:#b9ebd8; }
+[data-theme="dark"] .patient-dashboard .metric-location,
+[data-theme="dark"] .patient-dashboard .metric-note { color:#c3d1c8; }
+[data-theme="dark"] .login-submit-button { color:#102b21; }

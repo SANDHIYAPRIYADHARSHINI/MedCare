@@ -2,6 +2,7 @@
 import { LayoutGroup } from "motion/react";
 import {
   Sun,
+  Moon,
   PlusCircle,
   FileText,
   ChatCircleDots,
@@ -61,6 +62,14 @@ export type TabKey =
 
 function AppContent() {
   const { user, isAuthenticated, isLoading, logout, isOfflineSession } = useAuth();
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try { return localStorage.getItem("medcare_theme") === "light" ? "light" : "dark"; }
+    catch { return "dark"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("medcare_theme", theme); } catch { /* Preference is optional. */ }
+  }, [theme]);
   // Navigation & Routing state
   const [currentRoute, setCurrentRoute] = useState<"login" | "app" | "privacy" | "404">("login");
   const [activeTab, setActiveTab] = useState<TabKey>("today");
@@ -503,6 +512,16 @@ function AppContent() {
             onSelectLanguage={handleLanguageChange}
           />
 
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
           {/* Under the hood icon button (hotkey: .) */}
           <button
             type="button"
@@ -561,16 +580,15 @@ function AppContent() {
           )}
 
           {/* Profile Avatar */}
-          <div
+          <button
+            type="button"
             className="patient-avatar"
             title="Open Profile & Settings"
+            aria-label="Open Profile & Settings"
             onClick={() => setActiveTab("profile")}
-            role="button"
-            tabIndex={0}
-            style={{ cursor: "pointer" }}
           >
-            <User size={16} weight="bold" />
-          </div>
+            <User size={18} weight="bold" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
@@ -618,7 +636,7 @@ function AppContent() {
         <div className="lang-unsupported-banner" role="alert">
           <div className="banner-content">
             <WarningCircle size={16} weight="bold" />
-            <span>This language is not currently supported by the AI service.</span>
+            <span>AI support for this language is not available yet. We are working on it.</span>
           </div>
           <button
             type="button"
