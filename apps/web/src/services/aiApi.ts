@@ -34,7 +34,7 @@ export function getAiBaseUrl(): string {
 }
 
 export function isEnvUseFixtures(): boolean {
-  return import.meta.env.VITE_USE_FIXTURES !== "false";
+  return import.meta.env.VITE_USE_FIXTURES === "true";
 }
 
 /**

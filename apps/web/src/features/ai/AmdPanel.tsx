@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import type { BenchmarkSummary } from "../../types/ai";
 import { benchmarkSummaryFixture } from "../../fixtures";
+import { getApiBaseUrl } from "../../services/api";
 import { getAiHealth, getAiBenchmark } from "../../services/aiApi";
 import "./AmdPanel.css";
 
@@ -26,7 +27,7 @@ interface AmdPanelProps {
 export const AmdPanel: React.FC<AmdPanelProps> = ({
   isOpen,
   onClose,
-  apiBaseUrl = "http://localhost:8100",
+  apiBaseUrl = getApiBaseUrl(),
   forceEmpty = false,
   useFixtures,
   onToggleFixtures,
@@ -61,7 +62,7 @@ export const AmdPanel: React.FC<AmdPanelProps> = ({
           (hData.embedder && hData.embedder.includes("Fallback"));
 
         setHealthStatus({
-          status: hData.status,
+          status: hData.is_connected ? hData.status : "offline",
           model: hData.model || "Gemma-4-31B-IT",
           device: hData.gpu || "unknown",
           retrieval: isKeyword
@@ -132,19 +133,21 @@ export const AmdPanel: React.FC<AmdPanelProps> = ({
             <span className="dev-switch-title">Backend Connection &amp; Data Source</span>
           </div>
           <p className="dev-switch-desc">
-            Toggle between the live Python FastAPI backend on Port 8100 (LLM on the configured endpoint, OCR &amp; embeddings on CPU) and offline synthetic demo fixtures.
+            Live AI sends requests to the configured backend. Choose Offline Fixtures to try the demo using sample responses.
           </p>
           <div className="dev-toggle-row">
             <button
               type="button"
               className={`dev-toggle-btn ${!useFixtures ? "active" : ""}`}
+              aria-pressed={!useFixtures}
               onClick={() => onToggleFixtures(false)}
             >
-              <span>Live AI (Port 8100)</span>
+              <span>Live AI</span>
             </button>
             <button
               type="button"
               className={`dev-toggle-btn ${useFixtures ? "active" : ""}`}
+              aria-pressed={useFixtures}
               onClick={() => onToggleFixtures(true)}
             >
               <span>Offline Fixtures</span>
@@ -157,13 +160,13 @@ export const AmdPanel: React.FC<AmdPanelProps> = ({
           <div className="amd-meta-row">
             <span className="amd-meta-label">Model Status</span>
             <span className="amd-meta-val font-mono">
-              {healthStatus ? (
+              {healthStatus && healthStatus.status !== "offline" ? (
                 <span className="status-live-pill">
                   <CheckCircle size={13} weight="bold" />
                   <span>{healthStatus.model}</span>
                 </span>
               ) : (
-                <span className="status-unconnected-pill">Model: not connected</span>
+                <span className="status-unconnected-pill">AI service unavailable</span>
               )}
             </span>
           </div>
