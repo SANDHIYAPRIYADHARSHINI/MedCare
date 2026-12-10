@@ -38,7 +38,7 @@ def _record_ai_error(endpoint: str, error_type: str, status_code: int, message: 
 
 @router.get("/health", response_model=AiHealthResponse)
 async def check_ai_health() -> AiHealthResponse:
-    """Verifies connectivity with Member 1's AI service on AMD ROCm / CPU."""
+    """Verifies connectivity with the AI service on AMD ROCm / CPU."""
     try:
         async with httpx.AsyncClient(timeout=httpx.Timeout(10.0, connect=5.0)) as client:
             resp = await client.get(f"{settings.AI_SERVICE_URL}/v1/health")
@@ -92,7 +92,7 @@ async def extract_prescription_proxy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Proxies prescription extraction to Member 1's AI service.
+    """Proxies prescription extraction to the AI service.
 
     Enforces permission verification:
     - Patients can extract for their own account.
@@ -138,7 +138,7 @@ async def extract_prescription_proxy(
         db.add(audit)
         await db.commit()
 
-    # Forward to Member 1 AI service server-to-server
+    # Forward to AI service server-to-server
     try:
         content = await file.read()
         async with httpx.AsyncClient(timeout=settings.AI_EXTRACT_TIMEOUT_SECONDS) as client:
@@ -204,10 +204,10 @@ async def chat_proxy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Proxies conversational inquiries to Member 1's chat engine.
+    """Proxies conversational inquiries to the AI service's chat engine.
 
     Enforces permission verification:
-    - Never exposes patient records or prescriptions to Member 1 without valid consent.
+    - Never exposes patient records or prescriptions to the AI service without valid consent.
     - Strips unauthorized documents and enforces caregiver consent for target patient.
     """
     authorized_documents = []
@@ -267,7 +267,7 @@ async def chat_proxy(
         # Patient caller
         authorized_documents = [d.model_dump() for d in payload.documents]
 
-    # Forward to Member 1 AI service
+    # Forward to AI service
     try:
         chat_body = {
             "messages": [m.model_dump() for m in payload.messages],
@@ -323,7 +323,7 @@ async def summary_proxy(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, Any]:
-    """Proxies clinical document summarization to Member 1 with consent verification."""
+    """Proxies clinical document summarization to the AI service with consent verification."""
     if current_user.role == UserRole.CAREGIVER and payload.patient_id:
         stmt = select(CaregiverConsent).where(
             CaregiverConsent.patient_id == payload.patient_id,
@@ -394,7 +394,7 @@ async def transcribe_proxy(
     language_hint: str = Form("ta"),
     current_user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """Proxies audio transcription to Member 1's Whisper endpoint."""
+    """Proxies audio transcription to the AI service's Whisper endpoint."""
     try:
         content = await audio.read()
         async with httpx.AsyncClient(timeout=settings.AI_TIMEOUT_SECONDS) as client:
@@ -429,7 +429,7 @@ async def translate_proxy(
     payload: TranslateProxyRequest,
     current_user: User = Depends(get_current_user),
 ) -> dict[str, Any]:
-    """Proxies translation to Member 1's translation endpoint."""
+    """Proxies translation to the AI service's translation endpoint."""
     try:
         async with httpx.AsyncClient(timeout=settings.AI_TIMEOUT_SECONDS) as client:
             resp = await client.post(

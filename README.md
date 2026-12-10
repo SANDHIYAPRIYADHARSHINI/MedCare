@@ -15,7 +15,7 @@ flowchart TD
         AmdPanel["Under the Hood Drawer\n(LLM Telemetry)"]
     end
 
-    subgraph Backend["Main Backend (Member 2)"]
+    subgraph Backend["Main Backend"]
         API["FastAPI / Node Backend"]
         DB[(PostgreSQL - Auth, Consent, Reminders)]
     end
@@ -89,7 +89,7 @@ Mock Mode returns synthetic fixtures with the same response shape as model outpu
    cp services/ai/.env.example services/ai/.env
    # Ensure MOCK_MODE=true is set in services/ai/.env
 
-   # Main Backend (Member 2)
+   # Main Backend
    cp services/backend/.env.example services/backend/.env
 
    # Web Frontend
@@ -103,7 +103,7 @@ Mock Mode returns synthetic fixtures with the same response shape as model outpu
    ```
    *The AI service is now live and healthy at `http://localhost:8100/v1/health`.*
 
-4. **Start the Main Backend (Member 2):**
+4. **Start the Main Backend:**
    ```bash
    cd services/backend
    python -m venv .venv
@@ -128,10 +128,10 @@ Mock Mode returns synthetic fixtures with the same response shape as model outpu
 
 ---
 
-## Safety Architecture (Track 2: Health and Wellbeing)
+## Safety Architecture (Health and Wellbeing)
 
 MedCare is built on the core principle: **"We read and explain; clinicians decide."**  
-AI models never have the final word on medical safety. Our architecture maps directly to the five critical safety dimensions evaluated in Track 2:
+AI models never have the final word on medical safety. Our architecture maps directly to the five critical safety dimensions evaluated in care safety:
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -236,7 +236,7 @@ The evaluation suite under `services/ai/eval/` consists of:
 MedCare/
 ├── docker-compose.yml              # Local service orchestration
 ├── LICENSE                         # MIT License
-├── README.md                       # Project documentation & Track 2 safety brief
+├── README.md                       # Project documentation & care safety brief
 ├── AGENTS.md                       # Agentic coding rules & safety protocols
 ├── apps/
 │   └── web/                        # React 19 + TypeScript + Vite frontend

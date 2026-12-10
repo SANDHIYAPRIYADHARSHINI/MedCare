@@ -822,7 +822,7 @@ export const HospitalsScreen: React.FC<HospitalsScreenProps> = ({
             <ArrowsClockwise size={14} weight="bold" className={isSimulating ? "spinning" : ""} />
             <span>{isTa ? "தரவு புதுப்பிப்பு" : "Refresh Telemetry"}</span>
           </button>
-          <div className="synthetic-badge-pill" title="Simulated Hospital Capacity Dataset for Hackathon">
+          <div className="synthetic-badge-pill" title="Simulated Hospital Capacity Dataset for demo">
             <Flask size={14} weight="bold" />
             <span>{isTa ? "மாதிரி தரவுத்தளம் (Demo)" : "Synthetic Dataset"}</span>
           </div>
@@ -1380,7 +1380,7 @@ export const HospitalsScreen: React.FC<HospitalsScreenProps> = ({
               <div className="warning-banner-box simulated">
                 <Flask size={16} weight="fill" className="warning-icon" />
                 <div>
-                  <strong>{isTa ? "டெமோ மாதிரி தரவு அறிவிப்பு:" : "Hackathon Simulated Dataset: "}</strong>
+                  <strong>{isTa ? "டெமோ மாதிரி தரவு அறிவிப்பு:" : "demo Simulated Dataset: "}</strong>
                   <span>{isTa ? "கொள்ளளவு மற்றும் காத்திருப்பு எண்கள் ஏஎம்டி ஹேக்கத்தான் செயல்விளக்கத்திற்காக உருவாக்கப்பட்ட மாதிரி தரவாகும்." : "Occupancy and wait times are synthetic demonstration figures and do not represent verified live hospital telemetry."}</span>
                 </div>
               </div>
@@ -1417,7 +1417,7 @@ export const HospitalsScreen: React.FC<HospitalsScreenProps> = ({
               </div>
             </div>
 
-            {/* Live Hackathon Demonstration Surge Trigger Button */}
+            {/* Live demo Demonstration Surge Trigger Button */}
             <div className="demo-surge-trigger-box">
               <button
                 type="button"
@@ -1437,7 +1437,7 @@ export const HospitalsScreen: React.FC<HospitalsScreenProps> = ({
               <span className="surge-helper-text">
                 {isTa
                   ? "ஹேக்கத்தான் நடுவர்களுக்கு: இந்த பொத்தானை அழுத்தி மருத்துவமனை கூட்ட நெரிசல் நிலையை நேரலையில் மாற்றி சோதிக்கவும்."
-                  : "For Hackathon Judges: Click to cycle this hospital between Normal, Busy, and Critical surge states."}
+                  : "For demo viewers: Click to cycle this hospital between Normal, Busy, and Critical surge states."}
               </span>
             </div>
 

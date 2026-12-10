@@ -1,9 +1,9 @@
 """
-End-to-End Hackathon Demonstration Test Suite for Member 2.
+End-to-End demo Demonstration Test Suite for the backend.
 
 Covers the complete 7-step patient and caregiver journey:
 1. Patient registers and logs in (role-based access).
-2. Patient views prescription data extracted via Member 1 AI microservice.
+2. Patient views prescription data extracted via AI microservice.
 3. Patient creates medication reminders, logs doses, verifies supply decrement and refill alerts.
 4. Patient authorizes caregiver with granular permissions.
 5. Caregiver views permitted information and is restricted from unauthorized scopes.
@@ -42,11 +42,11 @@ async def register_and_login(async_client: AsyncClient, email: str, role: str, n
 
 
 @pytest.mark.asyncio
-async def test_complete_hackathon_demo_flow(async_client: AsyncClient):
+async def test_complete_demo_demo_flow(async_client: AsyncClient):
     """
-    Executes the complete 7-step Hackathon Demo Flow sequentially:
+    Executes the complete 7-step demo Demo Flow sequentially:
     Step 1: Patient registration, authentication & role-based validation.
-    Step 2: Prescription extraction via Member 1 AI service (with ROCm vision response).
+    Step 2: Prescription extraction via AI service (with ROCm vision response).
     Step 3: Medication reminder creation, dose tracking & refill alerts.
     Step 4: Caregiver access request and patient approval with granular permissions.
     Step 5: Caregiver views permitted timeline/summary, blocked from unauthorized scopes.
@@ -71,7 +71,7 @@ async def test_complete_hackathon_demo_flow(async_client: AsyncClient):
     assert me_data["email"] == patient_email
 
     # =========================================================================
-    # Step 2: Patient views prescription data from Member 1's API
+    # Step 2: Patient views prescription data from the AI service's API
     # =========================================================================
     mock_extract_result = {
         "document_id": "rx-demo-001",

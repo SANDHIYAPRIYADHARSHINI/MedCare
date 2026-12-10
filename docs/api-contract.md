@@ -4,7 +4,7 @@ Base: `http://ai:8100`. JSON unless noted. All responses include `request_id`. E
 ```json
 { "error": { "code": "model_unavailable|invalid_input|too_large|unreadable|rate_limited", "message": "…", "retryable": true } }
 ```
-Member 2 calls these server-to-server. Browsers never call the AI service directly.
+the backend calls these server-to-server. Browsers never call the AI service directly.
 
 ## Shared types
 ```ts
@@ -30,7 +30,7 @@ interface Medicine {
   status: "verified_by_rules" | "needs_review";
 }
 interface ExtractionResult {
-  request_id: string; document_id: string;                 // document_id minted by AI service, Member 2 may replace
+  request_id: string; document_id: string;                 // document_id minted by AI service, the backend may replace
   source: { type: "image"|"pdf"|"qr"; page_count: number };
   image?: { width: number; height: number };               // natural pixel dimensions of source image for bbox scaling
   ocr: { engine: string; lines: OcrLine[] };
@@ -92,7 +92,7 @@ POST /v1/chat/stream (SHOULD): SSE events `token`, then a final `done` with the 
 Latest `eval/results/summary.json`: model, gpu, concurrency table, p50/p95, tokens/s, extraction accuracy, flag recall, unsupported rate, escalation recall, `generated_at`. Powers the AmdPanel.
 
 ## Fixtures
-`MOCK_MODE=true` returns files in `services/ai/fixtures/` with identical shape. First task for Member 1: commit these fixtures TODAY so Member 2 can build UI against them.
+`MOCK_MODE=true` returns files in `services/ai/fixtures/` with identical shape. First task for the AI service: commit these fixtures TODAY so the backend can build UI against them.
 
 ## curl examples (fill in as endpoints land)
 ```
@@ -102,9 +102,9 @@ curl -X POST http://localhost:8100/v1/chat -H 'content-type: application/json' -
 
 ---
 
-## Member 2 Server-to-Server Proxy Layer & Permission Gating
+## the backend Server-to-Server Proxy Layer & Permission Gating
 
-The Member 2 backend (`services/backend`, Port 8080) exposes authenticated, permission-gated proxy endpoints. Web clients call Member 2 with JWT tokens; Member 2 validates patient consent and forwards authorized payloads to Member 1 (`http://ai:8100`).
+The backend (`services/backend`, Port 8080) exposes authenticated, permission-gated proxy endpoints. Web clients call the backend with JWT tokens; the backend validates patient consent and forwards authorized payloads to the AI service (`http://ai:8100`).
 
 ### 1. `POST /ai/extract` (multipart/form-data)
 - **Headers**: `Authorization: Bearer <jwt_token>`

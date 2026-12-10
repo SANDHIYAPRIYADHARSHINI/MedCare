@@ -1,5 +1,5 @@
 /**
- * MedCare Main API Client (Member 2 Service)
+ * MedCare Main API Client (the backend Service)
  * Handles communications with the FastAPI backend for Auth, Consent, Reminders, Timeline, Hospitals, and Appointments.
  */
 

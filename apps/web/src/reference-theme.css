@@ -139,3 +139,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 [data-theme="dark"] .prescription-review-layout :is(.doctor-name,.section-title,.med-name) { color:#f0f5f1; }
 [data-theme="dark"] .prescription-review-layout .field-item:is(:hover,:focus,.field-active) { background:#345448; border-color:#8acdb3; }
 [data-theme="dark"] .prescription-review-layout .field-item:is(:hover,:focus,.field-active) :is(.field-label,.field-value) { color:#f0f5f1; }
+
+/* Softer inset surfaces for appointment details in dark mode. */
+[data-theme="dark"] .appointments-screen .appointment-meta-rows,
+[data-theme="dark"] .appointments-screen .apt-notes { background:#18251f; border:1px solid #40574a; border-radius:12px; color:#dcebe1; }
+[data-theme="dark"] .appointments-screen .meta-row { color:#dcebe1; }
+[data-theme="dark"] .appointments-screen .meta-icon { color:#90d4b9; }
+[data-theme="dark"] .appointments-screen .notes-label { color:#a9c8b7; }
+[data-theme="dark"] .appointments-screen .card-footer-action { border-color:#43584b; }
+
+/* Profile surfaces and form contrast in dark mode. */
+[data-theme="dark"] .profile-screen { --surface:#26332c; --border-subtle:#45584b; }
+[data-theme="dark"] .profile-screen :is(.profile-header,.profile-card) { background:#26332c; border-color:#45584b; }
+[data-theme="dark"] .profile-screen :is(.profile-main-title,.card-section-title,.consent-caregiver-name,.audit-entry-actor) { color:#f0f5f1; }
+[data-theme="dark"] .profile-screen :is(.profile-sub-title,.form-label,.sub-section-title,.pref-label-group,.consent-help-text,.consent-caregiver-email,.scopes-caption,.scope-checkbox-label,.audit-log-title,.audit-log-empty,.audit-entry-time) { color:#c4d2c8; }
+[data-theme="dark"] .profile-screen .form-input { background:#17231d; color:#f0f5f1; border-color:#536b5d; color-scheme:dark; }
+[data-theme="dark"] .profile-screen .form-input:disabled { background:#202d26; color:#b1c2b7; opacity:1; }
+[data-theme="dark"] .profile-screen .form-input:focus-visible { outline:3px solid #ed8b72; outline-offset:2px; }
+[data-theme="dark"] .profile-screen :is(.consent-manage-item,.scopes-control-box,.audit-disclaimer-box,.audit-log-entry) { background:#1b2821; border-color:#45584b; color:#c4d2c8; }
+[data-theme="dark"] .profile-screen .preferences-divider { background:#45584b; }
+[data-theme="dark"] .profile-screen .profile-avatar-large { background:#30483b; border-color:#587364; color:#a1dfc7; }
+[data-theme="dark"] .profile-screen .scope-checkbox-label input { accent-color:#80c9ab; }

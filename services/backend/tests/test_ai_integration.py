@@ -24,7 +24,7 @@ async def get_token(async_client: AsyncClient, email: str, role: str) -> str:
 
 @pytest.mark.asyncio
 async def test_ai_health_proxy_connected(async_client: AsyncClient):
-    """Verifies GET /ai/health returns live connection telemetry when Member 1 AI is available."""
+    """Verifies GET /ai/health returns live connection telemetry when AI is available."""
     mock_resp = MagicMock()
     mock_resp.status_code = 200
     mock_resp.json.return_value = {

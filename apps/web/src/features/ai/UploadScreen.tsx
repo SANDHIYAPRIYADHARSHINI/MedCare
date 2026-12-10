@@ -449,7 +449,7 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
             </div>
           ) : (
             <div className="upload-main-stack">
-              {/* Synthetic Data Notice per hackathon safety policy */}
+              {/* Synthetic Data Notice per demo safety policy */}
               <div className="demo-synthetic-banner" role="note">
                 <span className="demo-synthetic-icon" aria-hidden="true">🛡️</span>
                 <span className="demo-synthetic-text">

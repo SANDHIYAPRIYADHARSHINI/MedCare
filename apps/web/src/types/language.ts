@@ -9,7 +9,7 @@ export interface LanguageOption {
 
 /**
  * Extensible catalog of interface and AI languages.
- * Member 1's AI service natively supports English (ENG) and Tamil (TAM) on ROCm.
+ * the AI service natively supports English (ENG) and Tamil (TAM) on ROCm.
  * Additional languages are included and ready for extended translation/STT models.
  */
 export const SUPPORTED_LANGUAGES: LanguageOption[] = [

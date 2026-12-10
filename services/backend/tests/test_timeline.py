@@ -52,7 +52,7 @@ async def test_patient_get_timeline_seeds_and_returns_events(async_client: Async
     # Check details on a prescription item
     rx_item = next(e for e in events if e["type"] == "prescription")
     assert rx_item["is_verified"] is True
-    assert "Member 1 AI" in rx_item["source"]
+    assert "AI Prescription Extraction" in rx_item["source"]
     assert rx_item["document_url"] is not None
     assert rx_item["doctor_name"] is not None
 

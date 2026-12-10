@@ -39,7 +39,7 @@ export function isEnvUseFixtures(): boolean {
 
 /**
  * Extracts structured medication data and OCR lines from a prescription file.
- * Routes through the authenticated Member 2 backend proxy (/ai/extract) to enforce
+ * Routes through the authenticated the backend proxy (/ai/extract) to enforce
  * caregiver consent and audit logging.
  */
 export async function extractPrescription(
@@ -74,7 +74,7 @@ export async function extractPrescription(
   let res: Response;
   const extractSignal = typeof AbortSignal !== "undefined" && "timeout" in AbortSignal ? AbortSignal.timeout(90000) : undefined;
   try {
-    // Primary path: Member 2 authenticated backend proxy
+    // Primary path: the backend authenticated backend proxy
     res = await fetch(`${backendBase}/ai/extract`, {
       method: "POST",
       headers,
@@ -82,7 +82,7 @@ export async function extractPrescription(
       signal: extractSignal,
     });
   } catch {
-    // Fallback: Direct call to Member 1 AI service if backend proxy is offline
+    // Fallback: Direct call to AI service if backend proxy is offline
     const aiBase = getAiBaseUrl();
     try {
       res = await fetch(`${aiBase}/v1/prescriptions/extract`, {
@@ -148,7 +148,7 @@ export async function extractPrescription(
 
 /**
  * Sends conversation messages and confirmed clinical documents to the chat companion.
- * Routes through the authenticated Member 2 backend proxy (/ai/chat) to enforce
+ * Routes through the authenticated the backend proxy (/ai/chat) to enforce
  * document-level consent gating.
  */
 export async function sendChatMessage(
@@ -266,7 +266,7 @@ export async function sendChatMessage(
 }
 
 /**
- * Transcribes audio via Whisper endpoint through the Member 2 proxy.
+ * Transcribes audio via Whisper endpoint through the backend proxy.
  */
 export async function transcribeVoice(
   audioBlob: Blob,

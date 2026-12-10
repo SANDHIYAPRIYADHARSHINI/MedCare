@@ -449,7 +449,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             </button>
           </form>
 
-          {/* Quick Demo Accounts for Hackathon Judges */}
+          {/* Quick Demo Accounts for demo viewers */}
           <div className="login-demo-divider">
             <span>{isTa ? "அல்லது விரைவு மாதிரி கணக்கு" : "Quick Synthetic Demo Login"}</span>
           </div>
@@ -493,7 +493,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       {/* Footer */}
       <footer className="login-footer">
         <p>
-          Synthetic demo data for AMD Developer Hackathon ACT III. Clinicians decide.
+          Synthetic demo data for CareBridge AI. Clinicians decide.
         </p>
       </footer>
     </div>

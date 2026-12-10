@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
-    # External AI Microservice (Member 1)
+    # External AI Microservice
     AI_SERVICE_URL: str = "http://127.0.0.1:8100"
     AI_TIMEOUT_SECONDS: float = 60.0
     AI_CHAT_TIMEOUT_SECONDS: float = 60.0

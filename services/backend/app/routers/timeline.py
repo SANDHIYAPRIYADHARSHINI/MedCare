@@ -32,7 +32,7 @@ async def seed_synthetic_health_records(db: AsyncSession, patient_id: str) -> No
             title="Outpatient Prescription #AP-9041 (Cardiology & Diabetology)",
             description=(
                 "Clinical prescription for Metformin 500mg, Atorvastatin 20mg, and Telmisartan 40mg. "
-                "Verified via Member 1 AI Vision OCR service against physical prescription scan."
+                "Verified via AI Vision OCR service against physical prescription scan."
             ),
             doctor_name="Dr. K. Senthil Nathan, MD",
             hospital_name="Apollo Speciality Hospital (Greams Road)",
@@ -43,7 +43,7 @@ async def seed_synthetic_health_records(db: AsyncSession, patient_id: str) -> No
             confidence=0.96,
             status="verified",
             flags=[],
-            source="Member 1 AI Prescription Extraction",
+            source="AI Prescription Extraction",
             metadata_payload={
                 "medicines_count": 3,
                 "medicines": [

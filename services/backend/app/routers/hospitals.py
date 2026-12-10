@@ -369,7 +369,7 @@ async def simulate_hospital_crowd(
     hospital_id: str,
     db: AsyncSession = Depends(get_db),
 ) -> Any:
-    """Simulates a crowd surge or replenishment cycle for live hackathon demonstration.
+    """Simulates a crowd surge or replenishment cycle for live demonstration.
 
     Transitions:
     - normal -> busy (increased wait time, reduced available beds)

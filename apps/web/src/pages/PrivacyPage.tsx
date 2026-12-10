@@ -74,11 +74,10 @@ export const PrivacyPage: React.FC<PrivacyPageProps> = ({ onBack, language = "en
         <section className="policy-card">
           <div className="policy-icon-title">
             <Cpu size={24} color="var(--primary)" weight="bold" />
-            <h2>AMD ROCm Infrastructure & Synthetic Demo Data</h2>
+            <h2>Synthetic Demo Data</h2>
           </div>
           <p>
-            In compliance with the AMD Developer Hackathon requirements, all AI and VLM workloads are powered by
-            AMD Instinct™ GPUs using ROCm on isolated infrastructure. All demonstration prescriptions, patient names,
+            All demonstration prescriptions, patient names,
             and doctor credentials displayed in this demo are entirely synthetic fixtures. No real Protected Health
             Information (PHI) is ever used or displayed.
           </p>
