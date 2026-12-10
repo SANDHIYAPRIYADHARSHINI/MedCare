@@ -1,0 +1,70 @@
+﻿/* Reference-inspired shell: charcoal, muted teal, and a restrained coral accent. */
+:root {
+  --font-heading: "Instrument Sans", "Noto Sans Tamil", sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --canvas: #eceeeb;
+  --card: #fafaf8;
+  --card-elevated: #f2f4f1;
+  --hairline: #d7ded9;
+  --border: #d7ded9;
+  --primary: #075f58;
+  --primary-hover: #064b46;
+  --primary-subtle: #e2f0ec;
+}
+body::before { display: none; }
+.app-container { background: #e8edeb; }
+.app-top-bar {
+  height: 70px;
+  background: #171e1c;
+  border-bottom: 1px solid #33413d;
+  padding-inline: 1.5rem;
+}
+.app-top-bar .brand-wordmark { color: #f6f8f5; letter-spacing: -0.05em; }
+.app-top-bar .under-hood-btn { color: #d8e4de; border-color: #4a5a54; }
+.app-top-bar .under-hood-btn:hover { background: #34453f; color: white; }
+.app-top-bar .auth-user-pill { background: #2b3833; border-color: #43544d; color: #f7f9f7; }
+.app-top-bar .patient-avatar { background: #244c43; border-color: #4a6d60; color: #eaf8f0; }
+.app-shell-body { min-height: calc(100vh - 70px); }
+.desktop-left-rail {
+  width: 104px;
+  background: #151b19;
+  border-right: 0;
+  padding-top: 1.5rem;
+  gap: .55rem;
+}
+.rail-nav-btn { color: #c8d4cd; border-radius: 16px; }
+.rail-nav-btn:hover { background: #2b3933; color: #fff; }
+.rail-nav-btn.active { background: #edf3ee; color: #172b24; border-color: #edf3ee; }
+.rail-nav-divider { border-color: #3a4841; }
+.feature-viewport { padding: 2rem clamp(1.25rem, 4vw, 4rem); }
+.today-container { max-width: 1120px; gap: 1.5rem; }
+.today-header { padding: 1.5rem 1.75rem; border-radius: 20px; background: #263d35; }
+.today-header .today-greeting { color: #fff; letter-spacing: -0.04em; }
+.today-header .today-subtitle { color: #d0e1d8; }
+.day-ribbon-card { padding: clamp(1.2rem, 2.5vw, 2rem); border-color: #d0dad4; box-shadow: 0 12px 35px #233d3010; }
+.time-slot-column { background: #edf2ee; border-color: #d9e3dc; }
+.slot-badge.morning .slot-badge-left svg { color: #ae3d2e; }
+.slot-badge.night .slot-badge-left svg { color: #275c50; }
+.empty-slot-indicator { background: #f8faf8; }
+.load-sample-btn { background: #174e43; color: #fff; border-color: #174e43; }
+.load-sample-btn:hover { background: #103b32; color: #fff; }
+.login-page-container { background: #263b34; }
+.login-top-bar { background: #161e1b; border-color: #36463f; box-shadow: none; }
+.login-brand-wordmark { color: #f6f8f5; }
+.login-brand-tagline, .login-privacy-link { color: #d3e0d7; }
+.login-privacy-link:hover { color: #fff; }
+.login-card { border: 1px solid #cad5ce; border-radius: 24px; box-shadow: 0 24px 70px #0b17123b; }
+.login-main-viewport { padding-block: 3rem; }
+.mobile-bottom-tabs { background: #19221e; border-color: #41534a; }
+.mobile-tab-btn { color: #d1ddd5; }
+.mobile-tab-btn.active { color: #fff; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible { outline-color: #e75a42; outline-width: 3px; }
+@media (max-width: 768px) {
+  .app-top-bar { height: 60px; padding-inline: .85rem; }
+  .app-shell-body { min-height: calc(100vh - 60px); }
+  .feature-viewport { padding: 1.2rem 1rem 5rem; }
+  .today-header { padding: 1.25rem; }
+  .login-top-bar { padding-inline: 1rem; }
+}
