@@ -33,7 +33,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Hindi",
     nativeName: "हिन्दी",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
   {
     code: "te",
@@ -41,7 +41,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Telugu",
     nativeName: "తెలుగు",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
   {
     code: "ml",
@@ -49,7 +49,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Malayalam",
     nativeName: "മലയാളം",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
   {
     code: "kn",
@@ -57,7 +57,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Kannada",
     nativeName: "ಕನ್ನಡ",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
   {
     code: "bn",
@@ -65,7 +65,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Bengali",
     nativeName: "বাংলা",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
   {
     code: "mr",
@@ -73,7 +73,7 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
     name: "Marathi",
     nativeName: "मराठी",
     isAiSupported: false,
-    unsupportedMessage: "This language is not currently supported by the AI service.",
+    unsupportedMessage: "AI support for this language is not available yet. We are working on it.",
   },
 ];
 

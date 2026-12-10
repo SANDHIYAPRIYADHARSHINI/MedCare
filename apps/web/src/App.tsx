@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { LayoutGroup } from "motion/react";
 import {
   Sun,
+  Moon,
   PlusCircle,
   FileText,
   ChatCircleDots,
@@ -44,6 +45,7 @@ import { importRemindersFromPrescription } from "./services/api";
 import { LanguageSelector } from "./components/LanguageSelector";
 import { isLanguageAiSupported } from "./types/language";
 import "./index.css";
+import "./reference-theme.css";
 
 export type TabKey =
   | "dashboard"
@@ -60,6 +62,14 @@ export type TabKey =
 
 function AppContent() {
   const { user, isAuthenticated, isLoading, logout, isOfflineSession } = useAuth();
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try { return localStorage.getItem("medcare_theme") === "light" ? "light" : "dark"; }
+    catch { return "dark"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("medcare_theme", theme); } catch { /* Preference is optional. */ }
+  }, [theme]);
   // Navigation & Routing state
   const [currentRoute, setCurrentRoute] = useState<"login" | "app" | "privacy" | "404">("login");
   const [activeTab, setActiveTab] = useState<TabKey>("today");
@@ -502,6 +512,16 @@ function AppContent() {
             onSelectLanguage={handleLanguageChange}
           />
 
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+
           {/* Under the hood icon button (hotkey: .) */}
           <button
             type="button"
@@ -518,7 +538,7 @@ function AppContent() {
             <div
               className="auth-user-pill"
               onClick={() => setActiveTab("profile")}
-              title="Signed In • View Profile & Settings"
+              title="Signed In â€¢ View Profile & Settings"
               role="button"
               tabIndex={0}
             >
@@ -555,21 +575,20 @@ function AppContent() {
               title="Sign In or Register"
             >
               <SignIn size={14} weight="bold" />
-              <span>{language === "ta" ? "உள்நுழை" : "Sign In"}</span>
+              <span>{language === "ta" ? "à®‰à®³à¯à®¨à¯à®´à¯ˆ" : "Sign In"}</span>
             </button>
           )}
 
           {/* Profile Avatar */}
-          <div
+          <button
+            type="button"
             className="patient-avatar"
             title="Open Profile & Settings"
+            aria-label="Open Profile & Settings"
             onClick={() => setActiveTab("profile")}
-            role="button"
-            tabIndex={0}
-            style={{ cursor: "pointer" }}
           >
-            <User size={16} weight="bold" />
-          </div>
+            <User size={18} weight="bold" aria-hidden="true" />
+          </button>
         </div>
       </header>
 
@@ -617,7 +636,7 @@ function AppContent() {
         <div className="lang-unsupported-banner" role="alert">
           <div className="banner-content">
             <WarningCircle size={16} weight="bold" />
-            <span>This language is not currently supported by the AI service.</span>
+            <span>AI support for this language is not available yet. We are working on it.</span>
           </div>
           <button
             type="button"
@@ -642,7 +661,7 @@ function AppContent() {
             onClick={() => navigateTo("/today", "today")}
           >
             <Sun size={20} weight={activeTab === "today" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "இன்று" : "Today"}</span>
+            <span>{language === "ta" ? "à®‡à®©à¯à®±à¯" : "Today"}</span>
           </button>
 
           {/* 2. Add */}
@@ -652,7 +671,7 @@ function AppContent() {
             onClick={() => navigateTo("/add", "add")}
           >
             <PlusCircle size={20} weight={activeTab === "add" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "சேர்க்க" : "Add Rx"}</span>
+            <span>{language === "ta" ? "à®šà¯‡à®°à¯à®•à¯à®•" : "Add Rx"}</span>
           </button>
 
           {/* 3. Check */}
@@ -668,7 +687,7 @@ function AppContent() {
             }}
           >
             <FileText size={20} weight={activeTab === "check" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "சரிபார்" : "Check Rx"}</span>
+            <span>{language === "ta" ? "à®šà®°à®¿à®ªà®¾à®°à¯" : "Check Rx"}</span>
           </button>
 
           {/* 4. Ask */}
@@ -678,7 +697,7 @@ function AppContent() {
             onClick={() => navigateTo("/ask", "ask")}
           >
             <ChatCircleDots size={20} weight={activeTab === "ask" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "கேள்" : "Ask AI"}</span>
+            <span>{language === "ta" ? "à®•à¯‡à®³à¯" : "Ask AI"}</span>
           </button>
 
           <div className="rail-nav-divider" />
@@ -690,7 +709,7 @@ function AppContent() {
             onClick={() => navigateTo("/reminders", "reminders")}
           >
             <Pill size={20} weight={activeTab === "reminders" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "மருந்துகள்" : "Reminders"}</span>
+            <span>{language === "ta" ? "à®®à®°à¯à®¨à¯à®¤à¯à®•à®³à¯" : "Reminders"}</span>
           </button>
 
           {/* 6. Hospitals */}
@@ -700,7 +719,7 @@ function AppContent() {
             onClick={() => navigateTo("/hospitals", "hospitals")}
           >
             <HospitalIcon size={20} weight={activeTab === "hospitals" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "மருத்துவமனை" : "Hospitals"}</span>
+            <span>{language === "ta" ? "à®®à®°à¯à®¤à¯à®¤à¯à®µà®®à®©à¯ˆ" : "Hospitals"}</span>
           </button>
 
           {/* 7. Appointments */}
@@ -710,7 +729,7 @@ function AppContent() {
             onClick={() => navigateTo("/appointments", "appointments")}
           >
             <CalendarCheck size={20} weight={activeTab === "appointments" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "சந்திப்பு" : "Appointments"}</span>
+            <span>{language === "ta" ? "à®šà®¨à¯à®¤à®¿à®ªà¯à®ªà¯" : "Appointments"}</span>
           </button>
 
           {/* 8. Caregiver access */}
@@ -720,7 +739,7 @@ function AppContent() {
             onClick={() => navigateTo("/caregiver", "caregiver")}
           >
             <UsersThree size={20} weight={activeTab === "caregiver" ? "fill" : "regular"} />
-            <span>{language === "ta" ? "பராமரிப்பாளர்" : "Caregiver access"}</span>
+            <span>{language === "ta" ? "à®ªà®°à®¾à®®à®°à®¿à®ªà¯à®ªà®¾à®³à®°à¯" : "Caregiver access"}</span>
           </button>
         </nav>
 
@@ -849,7 +868,7 @@ function AppContent() {
           onClick={() => navigateTo("/today", "today")}
         >
           <Sun size={20} weight={activeTab === "today" ? "fill" : "regular"} />
-          <span>{language === "ta" ? "இன்று" : "Today"}</span>
+          <span>{language === "ta" ? "à®‡à®©à¯à®±à¯" : "Today"}</span>
         </button>
 
         <button
@@ -858,7 +877,7 @@ function AppContent() {
           onClick={() => navigateTo("/add", "add")}
         >
           <PlusCircle size={20} weight={activeTab === "add" ? "fill" : "regular"} />
-          <span>{language === "ta" ? "சேர்க்க" : "Add"}</span>
+          <span>{language === "ta" ? "à®šà¯‡à®°à¯à®•à¯à®•" : "Add"}</span>
         </button>
 
         <button
@@ -873,7 +892,7 @@ function AppContent() {
           }}
         >
           <FileText size={20} weight={activeTab === "check" ? "fill" : "regular"} />
-          <span>{language === "ta" ? "சரிபார்" : "Check"}</span>
+          <span>{language === "ta" ? "à®šà®°à®¿à®ªà®¾à®°à¯" : "Check"}</span>
         </button>
 
         <button
@@ -882,7 +901,7 @@ function AppContent() {
           onClick={() => navigateTo("/ask", "ask")}
         >
           <ChatCircleDots size={20} weight={activeTab === "ask" ? "fill" : "regular"} />
-          <span>{language === "ta" ? "கேள்" : "Ask"}</span>
+          <span>{language === "ta" ? "à®•à¯‡à®³à¯" : "Ask"}</span>
         </button>
 
         <button
@@ -892,7 +911,7 @@ function AppContent() {
           aria-label="More navigation items"
         >
           <DotsThreeOutline size={20} weight="fill" />
-          <span>{language === "ta" ? "மேலும்" : "More"}</span>
+          <span>{language === "ta" ? "à®®à¯‡à®²à¯à®®à¯" : "More"}</span>
         </button>
       </nav>
 
@@ -901,7 +920,7 @@ function AppContent() {
         <div className="mobile-more-backdrop" onClick={() => setIsMobileMoreOpen(false)}>
           <div className="mobile-more-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="mobile-more-header">
-              <span className="mobile-more-title">{language === "ta" ? "அனைத்து சேவைகள்" : "All MedCare Services"}</span>
+              <span className="mobile-more-title">{language === "ta" ? "à®…à®©à¯ˆà®¤à¯à®¤à¯ à®šà¯‡à®µà¯ˆà®•à®³à¯" : "All MedCare Services"}</span>
               <button
                 type="button"
                 className="modal-close-btn"
@@ -922,7 +941,7 @@ function AppContent() {
                 }}
               >
                 <Pill size={24} weight="bold" />
-                <span>{language === "ta" ? "மருந்து நினைவூட்டல்கள்" : "Medication Reminders"}</span>
+                <span>{language === "ta" ? "à®®à®°à¯à®¨à¯à®¤à¯ à®¨à®¿à®©à¯ˆà®µà¯‚à®Ÿà¯à®Ÿà®²à¯à®•à®³à¯" : "Medication Reminders"}</span>
               </button>
 
               <button
@@ -934,7 +953,7 @@ function AppContent() {
                 }}
               >
                 <HospitalIcon size={24} weight="bold" />
-                <span>{language === "ta" ? "மருத்துவமனை வரைபடம்" : "Hospital Finder"}</span>
+                <span>{language === "ta" ? "à®®à®°à¯à®¤à¯à®¤à¯à®µà®®à®©à¯ˆ à®µà®°à¯ˆà®ªà®Ÿà®®à¯" : "Hospital Finder"}</span>
               </button>
 
               <button
@@ -946,7 +965,7 @@ function AppContent() {
                 }}
               >
                 <CalendarCheck size={24} weight="bold" />
-                <span>{language === "ta" ? "சந்திப்பு முன்பதிவு" : "Book Appointment"}</span>
+                <span>{language === "ta" ? "à®šà®¨à¯à®¤à®¿à®ªà¯à®ªà¯ à®®à¯à®©à¯à®ªà®¤à®¿à®µà¯" : "Book Appointment"}</span>
               </button>
 
               <button
@@ -958,7 +977,7 @@ function AppContent() {
                 }}
               >
                 <UsersThree size={24} weight="bold" />
-                <span>{language === "ta" ? "பராமரிப்பாளர் அணுகல்" : "Caregiver Access"}</span>
+                <span>{language === "ta" ? "à®ªà®°à®¾à®®à®°à®¿à®ªà¯à®ªà®¾à®³à®°à¯ à®…à®£à¯à®•à®²à¯" : "Caregiver Access"}</span>
               </button>
 
               <button
@@ -970,7 +989,7 @@ function AppContent() {
                 }}
               >
                 <ClockCounterClockwise size={24} weight="bold" />
-                <span>{language === "ta" ? "மருத்துவ காலக்கோடு" : "Health Timeline"}</span>
+                <span>{language === "ta" ? "à®®à®°à¯à®¤à¯à®¤à¯à®µ à®•à®¾à®²à®•à¯à®•à¯‹à®Ÿà¯" : "Health Timeline"}</span>
               </button>
 
               <button
@@ -982,7 +1001,7 @@ function AppContent() {
                 }}
               >
                 <User size={24} weight="bold" />
-                <span>{language === "ta" ? "சுயவிவரம் & அமைப்புகள்" : "Profile & Settings"}</span>
+                <span>{language === "ta" ? "à®šà¯à®¯à®µà®¿à®µà®°à®®à¯ & à®…à®®à¯ˆà®ªà¯à®ªà¯à®•à®³à¯" : "Profile & Settings"}</span>
               </button>
             </div>
           </div>
