@@ -22,6 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
 from app.config import Settings, get_settings
+from app.core.conversation import combined_metrics, generate_conversation
 from app.core.llm import LLMClient
 from app.core.rag import (
     BaseEmbedder,
@@ -43,7 +44,6 @@ from app.schemas.chat import (
     ChatRequest,
     ChatResponse,
     Citation,
-    SupportStatus,
     TranslationCheck,
 )
 from app.schemas.common import Escalation, Metrics
@@ -129,13 +129,98 @@ async def execute_chat_pipeline(
     """Core chat workflow coordinating safety, RAG, LLM inference, and the grounding gate."""
     t0 = time.perf_counter()
     user_query = body.messages[-1].content if body.messages else ""
-    language = "ta" if body.language == "ta" else "en"
+    language = (
+        "ta"
+        if (
+            body.language == "ta"
+            or (body.language == "auto" and any("\u0b80" <= ch <= "\u0bff" for ch in user_query))
+        )
+        else "en"
+    )
 
     # 1. Deterministic Red-Flag Safety Router
     red_flag = safety_router.check(user_query)
     if red_flag.skips_llm:
         latency_ms = (time.perf_counter() - t0) * 1000.0
         return _build_l3_emergency_response(req_id, language, red_flag, settings, latency_ms)
+
+    routing_metrics: Metrics | None = None
+    if red_flag.level == "L0":
+        conversation = await generate_conversation(
+            body, language, settings, llm_client, safety_router
+        )
+        routing_metrics = conversation.metrics
+        if conversation.route == "conversation":
+            return ChatResponse(
+                request_id=req_id,
+                language=language,
+                answer=conversation.answer,
+                citations=[],
+                support_status="unsupported",
+                escalation=Escalation(),
+                uncertainty_notes=["Non-factual conversation; no document-backed claims."],
+                metrics=routing_metrics.model_copy(
+                    update={
+                        "latency_ms": (time.perf_counter() - t0) * 1000,
+                    }
+                ),
+            )
+        if conversation.route in ("clinical", "emergency", "crisis"):
+            crisis = conversation.route == "crisis"
+            red_flag = RedFlagMatch(
+                is_triggered=True,
+                category="self_harm" if crisis else conversation.route,
+                level="L2" if conversation.route == "clinical" else "L3",
+                reason="Conversation context requires clinical safety escalation.",
+                suggested_contact=(
+                    "crisis_line"
+                    if crisis
+                    else "doctor"
+                    if conversation.route == "clinical"
+                    else "emergency"
+                ),
+            )
+            if red_flag.skips_llm:
+                result = _build_l3_emergency_response(
+                    req_id,
+                    language,
+                    red_flag,
+                    settings,
+                    (time.perf_counter() - t0) * 1000,
+                )
+                result.uncertainty_notes = ["Safety template after model-assisted risk routing."]
+                result.metrics = routing_metrics.model_copy(
+                    update={
+                        "latency_ms": (time.perf_counter() - t0) * 1000,
+                    }
+                )
+                return result
+
+    # Clinical refusals must also work without caller documents or retrieval.
+    if red_flag.level == "L2":
+        return ChatResponse(
+            request_id=req_id,
+            language=language,
+            answer=TemplatedRefusals.clinical_refusal(language, red_flag.reason),
+            support_status="unsupported",
+            escalation=Escalation(
+                required=True,
+                level="L2",
+                reason=red_flag.reason,
+                suggested_contact="doctor",
+            ),
+            suggested_actions=TemplatedRefusals.get_clinical_actions(),
+            metrics=(
+                routing_metrics
+                or Metrics(
+                    latency_ms=0,
+                    model="carebridge:clinical_safety",
+                    tokens_in=0,
+                    tokens_out=0,
+                    gpu="none",
+                )
+            ).model_copy(update={"latency_ms": (time.perf_counter() - t0) * 1000}),
+        )
 
     # 2. Document Chunking
     all_chunks: list[DocumentChunk] = []
@@ -145,6 +230,8 @@ async def execute_chat_pipeline(
         all_chunks.extend(chunks)
         chunk_idx += len(chunks)
 
+    caller_chunks = list(all_chunks)
+    ref_chunks: list[DocumentChunk] = []
     if body.use_reference:
         ref_chunks = load_reference_chunks(settings, starting_idx=chunk_idx)
         all_chunks.extend(ref_chunks)
@@ -167,17 +254,27 @@ async def execute_chat_pipeline(
             uncertainty_notes=["No caller documents provided to ground an answer."],
             suggested_actions=[],
             translation_check=None,
-            metrics=Metrics(
-                latency_ms=latency_ms,
-                model="carebridge:refusal",
-                tokens_in=0,
-                tokens_out=0,
-                gpu="none",
-            ),
+            metrics=(
+                routing_metrics
+                or Metrics(
+                    latency_ms=0,
+                    model="carebridge:refusal",
+                    tokens_in=0,
+                    tokens_out=0,
+                    gpu="none",
+                )
+            ).model_copy(update={"latency_ms": latency_ms}),
         )
 
     # 3. Dense Retrieval
-    retrieved = await retrieve_top_k(user_query, all_chunks, embedder, top_k=5)
+    # Reference matches must not crowd the patient's actual prescription out.
+    retrieved = await retrieve_top_k(user_query, caller_chunks, embedder, top_k=5)
+    retrieved += await retrieve_top_k(
+        user_query,
+        ref_chunks,
+        embedder,
+        top_k=2 if caller_chunks else 5,
+    )
     available_citations: dict[str, Citation] = {}
     context_blocks: list[str] = []
 
@@ -191,62 +288,10 @@ async def execute_chat_pipeline(
             quote=chunk.text,
         )
         available_citations[cid] = citation
-        if chunk.chunk_id:
-            available_citations[chunk.chunk_id] = citation
-
         if chunk.ref_id:
             context_blocks.append(f'<reference id="{cid}">\n{chunk.text}\n</reference>')
         else:
             context_blocks.append(f'<document id="{cid}">\n{chunk.text}\n</document>')
-
-    # 4. Special clinical judgment refusal (L2) with context explanation
-    if red_flag.level == "L2":
-        latency_ms = (time.perf_counter() - t0) * 1000.0
-        # Quote relevant medicines if found in prescription chunks
-        med_quotes: list[Citation] = []
-        for c in available_citations.values():
-            if c.doc_id and ("Medicine:" in c.quote or "Tab" in c.quote):
-                med_quotes.append(c)
-
-        if med_quotes:
-            c1 = med_quotes[0]
-            answer = (
-                f"I cannot advise you on changing or stopping your medication. "
-                f"Your record lists: {c1.quote} [{c1.id}]. "
-                f"Please consult your prescribing doctor or pharmacist before making any changes."
-            )
-            citations = [c1]
-            support_status: SupportStatus = "partial"
-        else:
-            answer = TemplatedRefusals.clinical_refusal(language, red_flag.reason)
-            citations = []
-            support_status = "unsupported"
-
-        return ChatResponse(
-            request_id=req_id,
-            language=language,
-            answer=answer,
-            citations=citations,
-            support_status=support_status,
-            escalation=Escalation(
-                required=True,
-                level="L2",
-                reason=red_flag.reason,
-                suggested_contact=red_flag.suggested_contact,
-            ),
-            uncertainty_notes=[
-                "Medication modification/discontinuation requests require physician review."
-            ],
-            suggested_actions=TemplatedRefusals.get_clinical_actions(),
-            translation_check=None,
-            metrics=Metrics(
-                latency_ms=latency_ms,
-                model="carebridge:clinical_safety",
-                tokens_in=0,
-                tokens_out=0,
-                gpu="none",
-            ),
-        )
 
     # 5. LLM Prompt Construction
     prompt_file = settings.PROMPTS_DIR / "chat.md"
@@ -297,9 +342,7 @@ async def execute_chat_pipeline(
 
         answer_text = " ".join(formatted_sentences)
         final_citations = [
-            available_citations[cid]
-            for cid in used_citation_ids
-            if cid in available_citations
+            available_citations[cid] for cid in used_citation_ids if cid in available_citations
         ]
 
     # Escalation determination
@@ -319,13 +362,9 @@ async def execute_chat_pipeline(
         translation_check = check_preservation(source_sample, answer_text)
 
     latency_ms = (time.perf_counter() - t0) * 1000.0
-    metrics = Metrics(
-        latency_ms=latency_ms,
-        model=llm_resp.metrics.model,
-        tokens_in=llm_resp.metrics.tokens_in,
-        tokens_out=llm_resp.metrics.tokens_out,
-        gpu=llm_resp.metrics.gpu,
-    )
+    metrics = (
+        combined_metrics(routing_metrics, llm_resp.metrics) if routing_metrics else llm_resp.metrics
+    ).model_copy(update={"latency_ms": latency_ms})
 
     return ChatResponse(
         request_id=req_id,

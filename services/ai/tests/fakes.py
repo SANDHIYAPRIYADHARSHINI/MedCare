@@ -71,6 +71,7 @@ class FakeLLM:
         }
         self.default_text = default_text or json.dumps(self.default_response_json)
         self.calls: list[dict[str, Any]] = []
+        self.responses: list[dict[str, Any]] = []
 
     async def generate_chat(
         self,
@@ -98,9 +99,10 @@ class FakeLLM:
             gpu="mock-gpu",
         )
 
+        parsed = self.responses.pop(0) if self.responses else self.default_response_json
         return LLMResponse(
             content=self.default_text,
-            parsed_json=self.default_response_json,
+            parsed_json=parsed,
             metrics=metrics,
             raw={"id": "fake-resp-1", "choices": [{"message": {"content": self.default_text}}]},
         )
