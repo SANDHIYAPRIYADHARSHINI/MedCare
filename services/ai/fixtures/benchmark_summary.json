@@ -1,0 +1,7 @@
+{
+  "status": "no_benchmark_yet",
+  "model": "google/gemma-3-27b-it",
+  "gpu": "AMD Instinct (Benchmark Pending)",
+  "message": "No real benchmarks recorded yet. Run eval/bench_latency.py on ROCm hardware to populate."
+}
+

@@ -1,0 +1,254 @@
+{
+  "engine_version": "5.5.3.20260724",
+  "summary": {
+    "total_prescriptions": 30,
+    "total_lines": 379,
+    "mean_confidence": 0.8626,
+    "tamil_lines_count": 111,
+    "tamil_lines_pct": 29.29,
+    "zero_line_images_count": 0,
+    "engine_version": "5.5.3.20260724"
+  },
+  "details": [
+    {
+      "image": "rx_001.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8962,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_002.png",
+      "total_lines": 13,
+      "mean_confidence": 0.9062,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_003.png",
+      "total_lines": 11,
+      "mean_confidence": 0.8727,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_004.png",
+      "total_lines": 15,
+      "mean_confidence": 0.8927,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_005.png",
+      "total_lines": 13,
+      "mean_confidence": 0.9023,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_006.png",
+      "total_lines": 11,
+      "mean_confidence": 0.9,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_007.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8846,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_008.png",
+      "total_lines": 15,
+      "mean_confidence": 0.8853,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_009.png",
+      "total_lines": 11,
+      "mean_confidence": 0.7618,
+      "tamil_lines": 9,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_010.png",
+      "total_lines": 13,
+      "mean_confidence": 0.7885,
+      "tamil_lines": 12,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_011.png",
+      "total_lines": 13,
+      "mean_confidence": 0.7869,
+      "tamil_lines": 11,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_012.png",
+      "total_lines": 11,
+      "mean_confidence": 0.8055,
+      "tamil_lines": 10,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_013.png",
+      "total_lines": 13,
+      "mean_confidence": 0.7762,
+      "tamil_lines": 11,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_014.png",
+      "total_lines": 14,
+      "mean_confidence": 0.7743,
+      "tamil_lines": 12,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_015.png",
+      "total_lines": 11,
+      "mean_confidence": 0.8582,
+      "tamil_lines": 3,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_016.png",
+      "total_lines": 15,
+      "mean_confidence": 0.8753,
+      "tamil_lines": 4,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_017.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8846,
+      "tamil_lines": 3,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_018.png",
+      "total_lines": 10,
+      "mean_confidence": 0.892,
+      "tamil_lines": 3,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_019.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8677,
+      "tamil_lines": 3,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_020.png",
+      "total_lines": 15,
+      "mean_confidence": 0.8873,
+      "tamil_lines": 3,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_021.png",
+      "total_lines": 11,
+      "mean_confidence": 0.8827,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_022.png",
+      "total_lines": 14,
+      "mean_confidence": 0.8671,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_023.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8677,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_024.png",
+      "total_lines": 10,
+      "mean_confidence": 0.885,
+      "tamil_lines": 2,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_025.png",
+      "total_lines": 12,
+      "mean_confidence": 0.8942,
+      "tamil_lines": 4,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_026.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8577,
+      "tamil_lines": 0,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_027.png",
+      "total_lines": 11,
+      "mean_confidence": 0.86,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_028.png",
+      "total_lines": 15,
+      "mean_confidence": 0.8913,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_029.png",
+      "total_lines": 13,
+      "mean_confidence": 0.8908,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    },
+    {
+      "image": "rx_030.png",
+      "total_lines": 11,
+      "mean_confidence": 0.8709,
+      "tamil_lines": 1,
+      "detected_skew_deg": 0.0,
+      "has_zero_lines": false
+    }
+  ]
+}

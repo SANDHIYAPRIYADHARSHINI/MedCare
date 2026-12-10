@@ -1,0 +1,748 @@
+/* ==========================================================================
+   PrescriptionReview.css — Check Screen (Hero Review Experience)
+   Source: docs/design-v2.md — "The paper is the interface."
+   Sticky document viewer, percentage-based highlighter swipes, leader lines,
+   ink-style confidence, and sticky confirm bar with live counter.
+   ========================================================================== */
+
+.prescription-review-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(460px, 1fr) minmax(420px, 1.18fr);
+  gap: 2rem;
+  align-items: start;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* SVG Leader Line Overlay spanning between paper and cards */
+.leader-line-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+  overflow: visible;
+}
+
+.leader-line-path {
+  /* motion/react handles pathLength animation */
+}
+
+/* ==========================================================================
+   Left Column: Desktop Sticky Document Viewer
+   ========================================================================== */
+.desktop-doc-column {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 86px);
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-viewer-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.doc-viewer-toolbar {
+  padding: 0.75rem 1rem;
+  background-color: var(--canvas);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.doc-viewer-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.doc-viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.zoom-btn {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.8rem;
+}
+
+.zoom-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: var(--canvas);
+  color: var(--primary);
+}
+
+.zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zoom-btn.fit-btn {
+  width: auto;
+  padding: 0 0.55rem;
+  font-weight: 600;
+}
+
+.zoom-btn.fit-btn.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.zoom-btn.new-rx-btn {
+  width: auto;
+  padding: 0 0.55rem;
+  gap: 0.25rem;
+  margin-left: 0.35rem;
+  font-weight: 500;
+}
+
+.zoom-level-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  min-width: 40px;
+  text-align: center;
+}
+
+.close-sheet-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.close-sheet-btn:hover {
+  background-color: rgba(23, 35, 31, 0.08);
+  color: var(--ink);
+}
+
+/* Viewport with drag-to-pan */
+.doc-viewer-viewport {
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  background-color: #EDE8DE;
+  display: flex;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.doc-viewer-viewport.can-pan {
+  cursor: grab;
+}
+
+.doc-viewer-viewport.is-panning {
+  cursor: grabbing;
+}
+
+.doc-render-container {
+  width: 100%;
+  margin: auto;
+  transition: transform 0.1s ease-out;
+}
+
+/* Image & Overlay Wrapper: Relative container sized to rendered image */
+.doc-image-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #FFFFFF;
+  box-shadow: 0 4px 16px rgba(23, 35, 31, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.rx-source-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Highlighter Swipes Layer */
+.highlighter-overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.highlighter-swipe {
+  position: absolute;
+  border-radius: 3px;
+  background-color: transparent;
+  transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.highlighter-swipe.active {
+  background-color: rgba(255, 213, 74, 0.55); /* #FFD54A at 55% */
+  box-shadow: 0 0 0 2px rgba(255, 213, 74, 0.25);
+}
+
+/* Legend / Footer hint */
+.doc-viewer-legend {
+  padding: 0.65rem 1rem;
+  background-color: var(--card);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background-color: rgba(255, 213, 74, 0.65);
+  border: 1px solid rgba(216, 165, 36, 0.8);
+}
+
+.pan-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Right Column: Prescriber metadata and Extracted Medicine Cards
+   ========================================================================== */
+.cards-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Mobile View Paper Button */
+.mobile-view-paper-bar {
+  display: none;
+  width: 100%;
+}
+
+.view-original-paper-btn {
+  width: 100%;
+  background-color: var(--card);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-subtle);
+}
+
+.view-original-paper-btn:hover {
+  background-color: var(--primary-subtle);
+}
+
+.mobile-pill-badge {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 12px;
+}
+
+/* Prescriber & Patient Metadata Card */
+.prescriber-card {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.prescriber-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hospital-name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.doctor-name {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.reg-badge {
+  font-size: 0.75rem;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.patient-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.meta-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.meta-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Section Title */
+.medicines-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.section-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+}
+
+/* Medicine Cards Stack */
+.medicine-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.medicine-card {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-subtle);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.medicine-card.card-warn {
+  border-color: var(--warn-border);
+}
+
+.medicine-card.card-highlighted {
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(11, 95, 90, 0.08);
+}
+
+.medicine-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.med-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.med-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.med-strength {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Status Chips */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.status-chip.status-verified {
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid rgba(11, 95, 90, 0.2);
+}
+
+.status-chip.status-warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+.status-chip.status-missing {
+  background-color: var(--unclear-bg);
+  color: var(--unclear);
+  border: 1px solid var(--hairline);
+}
+
+/* Fields Grid */
+.med-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.85rem;
+}
+
+.field-item {
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.field-item:hover,
+.field-item:focus,
+.field-item.field-active {
+  border-color: var(--primary);
+  background-color: #F8F4EC;
+  outline: none;
+}
+
+.field-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.field-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Quiet Line Chip (appears only on hover/focus) */
+.line-evidence-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--primary-subtle);
+  border: 1px solid rgba(11, 95, 90, 0.2);
+  border-radius: 4px;
+  padding: 0.1rem 0.35rem;
+  opacity: 0;
+  transform: translateY(2px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.field-item:hover .line-evidence-chip,
+.field-item:focus .line-evidence-chip,
+.field-item.field-active .line-evidence-chip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ink-Style Confidence Values */
+.field-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  padding-bottom: 2px;
+}
+
+.field-value.ink-style-verified {
+  border-bottom: 1px solid rgba(221, 213, 198, 0.9);
+}
+
+.field-value.ink-style-warn {
+  border-bottom: 2px dashed var(--warn);
+  color: var(--warn);
+}
+
+/* Amber Warning Review Box */
+.med-warning-box {
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.warning-message {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.suggested-standard-text {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.ack-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+.ack-checkbox-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Sticky Confirm Bar with Live Counter (1 of 2 checked)
+   ========================================================================== */
+.sticky-confirm-bar {
+  position: sticky;
+  bottom: 1.25rem;
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-floating);
+  z-index: 25;
+}
+
+.confirm-bar-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.confirm-status-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.counter-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.counter-pill.warn {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+}
+
+.counter-pill.ok {
+  background-color: var(--ok-bg);
+  color: var(--ok);
+  border: 1px solid rgba(11, 95, 90, 0.25);
+}
+
+.confirm-hint-text {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.confirm-bar-button {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.confirm-bar-button:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+
+.confirm-bar-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Mobile Full-Screen Paper Sheet Modal
+   ========================================================================== */
+.mobile-paper-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(23, 35, 31, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.mobile-sheet-content {
+  background-color: var(--card);
+  height: 90vh;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.doc-viewer-panel.sheet-mode {
+  height: 100%;
+  border: none;
+  border-radius: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991px) {
+  .prescription-review-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .desktop-doc-column {
+    display: none;
+  }
+
+  .mobile-view-paper-bar {
+    display: flex;
+  }
+
+  .sticky-confirm-bar {
+    position: fixed;
+    bottom: 64px; /* above mobile tab bar */
+    left: 1rem;
+    right: 1rem;
+    padding: 0.85rem 1.15rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .confirm-bar-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "request_id": "req-demo-004",
+  "document_id": "doc-demo-rx-004",
+  "source": {
+    "type": "image",
+    "page_count": 1
+  },
+  "ocr": {
+    "engine": "synthetic_ground_truth",
+    "lines": [
+      {
+        "id": "L1",
+        "text": "KURUNJI RURAL HEALTH DISPENSARY / குறிஞ்சி மருந்தகம்",
+        "bbox": [
+          120,
+          70,
+          935,
+          37
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L2",
+        "text": "88 Thanjavur Main Road, Trichy - 620001 | Ph: 0431-2701824",
+        "bbox": [
+          120,
+          115,
+          589,
+          22
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L3",
+        "text": "Dr. S. Meenakshi, MBBS    Reg: TN-MC-51042",
+        "bbox": [
+          120,
+          165,
+          487,
+          24
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L4",
+        "text": "நோயாளி / Patient: P. Alagappan    வயது / Age: 68 M    தேதி / Date: 16-Oct-2026",
+        "bbox": [
+          120,
+          230,
+          851,
+          24
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L5",
+        "text": "1. Tab Pantoprazole 40mg - 1-0-0 காலை வெறும் வயிற்றில் / empty stomach morning x 15 days",
+        "bbox": [
+          120,
+          370,
+          989,
+          24
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L6",
+        "text": "    விவரம்: காலை உணவுக்கு 30 நிமிடம் முன் / Take 30 mins before breakfast.",
+        "bbox": [
+          120,
+          406,
+          685,
+          20
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L7",
+        "text": "2. Tab Atorvastatin 10mg - 0-0-1 இரவு உணவுக்குப் பின் / night after food x 30 days",
+        "bbox": [
+          120,
+          460,
+          861,
+          24
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L8",
+        "text": "    விவரம்: இரவு உணவுக்குப் பின் படுக்கைக்கு முன் / Take 1 tab at bedtime.",
+        "bbox": [
+          120,
+          496,
+          682,
+          20
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L9",
+        "text": "3. Tab Paracetamol 650mg - SOS தேவைப்படும் போது / as needed x 5 days",
+        "bbox": [
+          120,
+          550,
+          783,
+          23
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L10",
+        "text": "    விவரம்: காய்ச்சல் அல்லது உடல் வலிக்கு / For fever or body pain.",
+        "bbox": [
+          120,
+          586,
+          611,
+          20
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L11",
+        "text": "அடுத்த பரிசோதனை / Next review: 15 நாட்கள் கழித்து மீண்டும் வரவும் (Review in 15 days).",
+        "bbox": [
+          120,
+          680,
+          1019,
+          24
+        ],
+        "page": 1,
+        "conf": 0.98
+      },
+      {
+        "id": "L12",
+        "text": "Synthetic demo prescription generated for MedCare. Not real patient data.",
+        "bbox": [
+          120,
+          1530,
+          588,
+          18
+        ],
+        "page": 1,
+        "conf": 0.98
+      }
+    ]
+  },
+  "prescriber": {
+    "name": {
+      "value": "Dr. S. Meenakshi, MBBS",
+      "raw": "Dr. S. Meenakshi, MBBS",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L3"
+      ]
+    },
+    "registration_no": {
+      "value": "TN-MC-51042",
+      "raw": "TN-MC-51042",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L3"
+      ]
+    },
+    "hospital": {
+      "value": "KURUNJI RURAL HEALTH DISPENSARY / குறிஞ்சி மருந்தகம்",
+      "raw": "KURUNJI RURAL HEALTH DISPENSARY / குறிஞ்சி மருந்தகம்",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L1"
+      ]
+    },
+    "date": {
+      "value": "16-Oct-2026",
+      "raw": "16-Oct-2026",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L4"
+      ]
+    }
+  },
+  "patient": {
+    "name": {
+      "value": "P. Alagappan",
+      "raw": "P. Alagappan",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L4"
+      ]
+    },
+    "age": {
+      "value": "68",
+      "raw": "68",
+      "status": "found",
+      "confidence": 0.99,
+      "evidence_line_ids": [
+        "L4"
+      ]
+    }
+  },
+  "medicines": [
+    {
+      "id": "med-1",
+      "name": {
+        "value": "Pantoprazole",
+        "raw": "Pantoprazole",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "strength": {
+        "value": "40mg",
+        "raw": "40mg",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "form": {
+        "value": "tablet",
+        "raw": "Tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "dose": {
+        "value": "1",
+        "raw": "1 tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "frequency": {
+        "value": "1-0-0",
+        "raw": "1-0-0",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "timing": {
+        "value": "காலை வெறும் வயிற்றில் / empty stomach morning",
+        "raw": "காலை வெறும் வயிற்றில் / empty stomach morning",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "duration": {
+        "value": "15 days",
+        "raw": "15 days",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5"
+        ]
+      },
+      "instructions": {
+        "value": "காலை உணவு உண்பதற்கு 30 நிமிடம் முன் / 30 mins before breakfast.",
+        "raw": "காலை உணவு உண்பதற்கு 30 நிமிடம் முன் / 30 mins before breakfast.",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "frequency_normalized": {
+        "times_per_day": 1,
+        "slots": [
+          "morning"
+        ],
+        "as_needed": false
+      },
+      "suggestions": [],
+      "status": "verified_by_rules"
+    },
+    {
+      "id": "med-2",
+      "name": {
+        "value": "Atorvastatin",
+        "raw": "Atorvastatin",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "strength": {
+        "value": "10mg",
+        "raw": "10mg",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "form": {
+        "value": "tablet",
+        "raw": "Tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "dose": {
+        "value": "1",
+        "raw": "1 tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "frequency": {
+        "value": "0-0-1",
+        "raw": "0-0-1",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "timing": {
+        "value": "இரவு உணவுக்குப் பின் / night after food",
+        "raw": "இரவு உணவுக்குப் பின் / night after food",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "duration": {
+        "value": "30 days",
+        "raw": "30 days",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7"
+        ]
+      },
+      "instructions": {
+        "value": "இரவு படுக்கைக்கு முன் உட்கொள்ளவும் / Take 1 tab at bedtime after food.",
+        "raw": "இரவு படுக்கைக்கு முன் உட்கொள்ளவும் / Take 1 tab at bedtime after food.",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L7",
+          "L8"
+        ]
+      },
+      "frequency_normalized": {
+        "times_per_day": 1,
+        "slots": [
+          "night"
+        ],
+        "as_needed": false
+      },
+      "suggestions": [],
+      "status": "verified_by_rules"
+    },
+    {
+      "id": "med-3",
+      "name": {
+        "value": "Paracetamol",
+        "raw": "Paracetamol",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "strength": {
+        "value": "650mg",
+        "raw": "650mg",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "form": {
+        "value": "tablet",
+        "raw": "Tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "dose": {
+        "value": "1",
+        "raw": "1 tab",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "frequency": {
+        "value": "SOS",
+        "raw": "SOS",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "timing": {
+        "value": "தேவைப்படும் போது / as needed",
+        "raw": "தேவைப்படும் போது / as needed",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "duration": {
+        "value": "5 days",
+        "raw": "5 days",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9"
+        ]
+      },
+      "instructions": {
+        "value": "காய்ச்சல் அல்லது வலி ஏற்படும் போது / Take as needed for fever or pain.",
+        "raw": "காய்ச்சல் அல்லது வலி ஏற்படும் போது / Take as needed for fever or pain.",
+        "status": "found",
+        "confidence": 0.98,
+        "evidence_line_ids": [
+          "L9",
+          "L10"
+        ]
+      },
+      "frequency_normalized": {
+        "times_per_day": null,
+        "slots": [],
+        "as_needed": true
+      },
+      "suggestions": [],
+      "status": "verified_by_rules"
+    }
+  ],
+  "follow_up": {
+    "value": "அடுத்த பரிசோதனை / Next review: 15 நாட்கள் கழித்து மீண்டும் வரவும் (Review in 15 days).",
+    "raw": "அடுத்த பரிசோதனை / Next review: 15 நாட்கள் கழித்து மீண்டும் வரவும் (Review in 15 days).",
+    "status": "found",
+    "confidence": 0.98,
+    "evidence_line_ids": [
+      "L11"
+    ]
+  },
+  "flags": [],
+  "overall_status": "ready",
+  "review_reasons": [],
+  "metrics": {
+    "latency_ms": 0.0,
+    "model": "demo_generator",
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "gpu": "CPU"
+  },
+  "corruption_details": null
+}

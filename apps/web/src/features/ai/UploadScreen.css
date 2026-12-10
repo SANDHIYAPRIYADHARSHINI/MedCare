@@ -1,0 +1,472 @@
+/* ==========================================================================
+   UploadScreen.css — Patient Add Screen & Thumbnail Strip
+   Source: docs/design-v2.md — Section 4 & 7
+   ========================================================================== */
+
+.upload-screen-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.upload-hero {
+  text-align: center;
+  max-width: 680px;
+  margin: 0.5rem auto 1rem;
+}
+
+.upload-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.upload-hero-sub {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.upload-main-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.demo-synthetic-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--amber-soft, #fffbeb);
+  border: 1px solid var(--amber-line, #fef3c7);
+  color: var(--amber-ink, #92400e);
+  border-radius: var(--radius-md, 12px);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow-subtle, 0 1px 2px rgba(0, 0, 0, 0.04));
+}
+
+.demo-synthetic-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   Horizontal Strip of Real Prescription Thumbnails
+   ========================================================================== */
+.thumbnail-strip-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.thumbnail-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.strip-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thumbnail-strip-title {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.thumbnail-strip-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* Horizontal scrollable track */
+.thumbnail-scroll-strip {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.35rem 0.2rem 1rem 0.2rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.thumbnail-scroll-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.thumbnail-scroll-strip::-webkit-scrollbar-track {
+  background: var(--canvas);
+  border-radius: 3px;
+}
+
+.thumbnail-scroll-strip::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 3px;
+}
+
+.thumbnail-scroll-strip::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Individual Prescription Thumbnail Card */
+.prescription-thumbnail-card {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  font-family: inherit;
+  color: inherit;
+}
+
+.prescription-thumbnail-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 35, 31, 0.08);
+}
+
+.card-image-frame {
+  position: relative;
+  width: 100%;
+  height: 140px;
+  background-color: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rx-thumbnail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.2s ease;
+}
+
+.prescription-thumbnail-card:hover .rx-thumbnail-img {
+  transform: scale(1.03);
+}
+
+.rx-lang-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  background-color: rgba(251, 248, 242, 0.95);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.rx-lang-badge.bilingual {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.rx-lang-badge.tamil {
+  color: var(--warn);
+  border-color: var(--warn-border);
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.card-clinic-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.card-meds-summary {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0;
+}
+
+.card-cta-row {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Loading Card */
+.upload-loading-card {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Calm Error Banner */
+.calm-error-card {
+  background-color: var(--card);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.calm-error-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.calm-error-icon {
+  color: var(--warn);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.calm-error-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.calm-error-message {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.calm-error-actions {
+  display: flex;
+  padding-left: 2.35rem;
+}
+
+.manual-entry-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.manual-entry-trigger-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Manual Entry Sheet */
+.manual-entry-sheet {
+  background-color: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--shadow-subtle);
+}
+
+.manual-sheet-header h3 {
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.manual-sheet-header p {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  margin-bottom: 1.25rem;
+}
+
+.manual-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .manual-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.manual-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.manual-field-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.manual-field-group input {
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.manual-meds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.manual-meds-list h4 {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.manual-med-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.manual-med-row input,
+.manual-med-row select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+
+.row-num {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  width: 20px;
+  text-align: center;
+}
+
+.remove-row-btn {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.remove-row-btn:hover {
+  color: var(--danger);
+}
+
+.add-med-row-btn {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.85rem;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-med-row-btn:hover {
+  background-color: var(--canvas);
+  border-color: var(--primary);
+}
+
+.manual-sheet-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.cancel-manual-btn {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1rem;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.submit-manual-btn {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .thumbnail-strip-section {
+    padding: 1.25rem 1rem;
+  }
+  .prescription-thumbnail-card {
+    flex: 0 0 175px;
+    padding: 0.65rem;
+  }
+  .card-image-frame {
+    height: 120px;
+  }
+}

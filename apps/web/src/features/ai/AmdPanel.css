@@ -1,0 +1,379 @@
+/* ==========================================================================
+   AmdPanel.css — Under the Hood Drawer (Engineer Layer)
+   Source: docs/design-v2.md Section 2 & 3
+   Ink green #0D2622 surface, paper-coloured text #F4EFE6, pale teal accent #3EA8A0
+   ========================================================================== */
+
+.amd-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(13, 38, 34, 0.45);
+  backdrop-filter: blur(3px);
+  z-index: 90;
+  animation: backdrop-fade-in 0.2s ease;
+}
+
+@keyframes backdrop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.amd-panel-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 500px;
+  max-width: 92vw;
+  height: 100vh;
+  background-color: var(--eng-surface);
+  color: var(--eng-text);
+  border-left: 1px solid var(--eng-border);
+  box-shadow: -8px 0 32px rgba(13, 38, 34, 0.45);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  animation: drawer-slide-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes drawer-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.amd-panel-header {
+  padding: 1.15rem 1.35rem;
+  background-color: #0B211E;
+  border-bottom: 1px solid var(--eng-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.amd-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.amd-brand-tag {
+  background-color: var(--eng-border);
+  color: var(--eng-accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.amd-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--eng-text);
+  font-weight: 600;
+  margin: 0;
+}
+
+.amd-shortcut-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--eng-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.amd-close-btn {
+  background: transparent;
+  border: 1px solid var(--eng-border);
+  color: var(--eng-muted);
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.amd-close-btn:hover {
+  background-color: var(--eng-border);
+  color: var(--eng-text);
+}
+
+.amd-panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Dev Switch Card */
+.dev-switch-card {
+  background-color: var(--eng-card);
+  border: 1px solid var(--eng-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dev-switch-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dev-switch-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--eng-text);
+}
+
+.dev-switch-desc {
+  font-size: 0.8rem;
+  color: var(--eng-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.dev-toggle-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.dev-toggle-btn {
+  flex: 1;
+  padding: 0.45rem 0.75rem;
+  background-color: #0A1C19;
+  border: 1px solid var(--eng-border);
+  border-radius: var(--radius-sm);
+  color: var(--eng-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.dev-toggle-btn.active {
+  background-color: var(--eng-border);
+  border-color: var(--eng-accent);
+  color: var(--eng-text);
+  font-weight: 600;
+}
+
+/* Metadata Box */
+.amd-meta-box {
+  background-color: var(--eng-card);
+  border: 1px solid var(--eng-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.amd-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+
+.amd-meta-label {
+  color: var(--eng-muted);
+}
+
+.amd-meta-val {
+  color: var(--eng-text);
+  font-weight: 500;
+}
+
+.status-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--eng-accent);
+}
+
+.status-unconnected-pill {
+  color: var(--eng-muted);
+  font-style: italic;
+}
+
+/* Empty State */
+.amd-empty-state {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  background-color: var(--eng-card);
+  border: 1px dashed var(--eng-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.amd-empty-icon {
+  color: var(--eng-muted);
+  margin-bottom: 0.75rem;
+}
+
+.amd-empty-state h4 {
+  color: var(--eng-text);
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+
+.amd-empty-state code {
+  background-color: #0A1C19;
+  border: 1px solid var(--eng-border);
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--eng-accent);
+  font-size: 0.8rem;
+  display: block;
+  word-break: break-all;
+  margin-bottom: 1rem;
+}
+
+.amd-preview-btn {
+  background-color: var(--eng-border);
+  border: 1px solid var(--eng-accent);
+  color: var(--eng-text);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.amd-preview-btn:hover {
+  background-color: #24524B;
+}
+
+/* Sample Banner */
+.amd-sample-banner {
+  background-color: rgba(185, 106, 0, 0.15);
+  border: 1px solid #734505;
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.amd-sample-icon {
+  color: #E8A13C;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.amd-sample-headline {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #F8C378;
+}
+
+.amd-sample-subtext {
+  font-size: 0.75rem;
+  color: #CBB089;
+  line-height: 1.35;
+}
+
+.amd-sample-reset-btn {
+  background: transparent;
+  border: 1px solid #734505;
+  color: #F8C378;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 3px;
+  cursor: pointer;
+  margin-left: auto;
+  align-self: flex-start;
+}
+
+/* Section Cards */
+.amd-section-card {
+  background-color: var(--eng-card);
+  border: 1px solid var(--eng-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.amd-section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.amd-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--eng-text);
+}
+
+/* Benchmark Table */
+.benchmark-table-wrapper {
+  overflow-x: auto;
+}
+
+.benchmark-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.benchmark-table th {
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  color: var(--eng-muted);
+  border-bottom: 1px solid var(--eng-border);
+  font-weight: 500;
+}
+
+.benchmark-table td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid rgba(30, 68, 62, 0.5);
+  color: var(--eng-text);
+}
+
+/* Accuracy Metric Cards Grid */
+.accuracy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.accuracy-metric-card {
+  background-color: #0A1C19;
+  border: 1px solid var(--eng-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.accuracy-metric-label {
+  font-size: 0.74rem;
+  color: var(--eng-muted);
+}
+
+.accuracy-metric-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--eng-text);
+}

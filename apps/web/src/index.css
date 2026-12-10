@@ -1,0 +1,665 @@
+/* ==========================================================================
+   MedCare Design System v2
+   Source: docs/design-v2.md — "The paper is the interface."
+   Tactile warm paper, deep ink, highlighter yellow, dark ink-green engineer layer
+   ========================================================================== */
+
+:root {
+  /* Surfaces: canvas #F4EFE6, card #FBF8F2, hairline #DDD5C6. Never pure white. */
+  --canvas: #F4EFE6;
+  --paper: #F4EFE6;
+  --card: #FBF8F2;
+  --card-elevated: #F6F1E7;
+  --hairline: #DDD5C6;
+  --border: #DDD5C6;
+
+  /* Ink & Text */
+  --ink: #17231F;
+  --ink-soft: #4A5753;
+  --ink-muted: #72807B;
+
+  /* Primary & Signature Accent */
+  --primary: #0B5F5A;        /* deep teal */
+  --primary-hover: #084945;
+  --primary-ink: #FFFFFF;    /* crisp white text on primary teal */
+  --primary-subtle: #E6F2F0;
+  --highlighter: #FFD54A;    /* signature highlighter yellow (backgrounds only) */
+  --highlighter-subtle: #FFF3C4;
+
+  /* Status Tokens (always icon + text, never colour alone) */
+  --ok: #0B5F5A;             /* matches text teal */
+  --ok-bg: #E7F3F1;
+  --warn: #B96A00;           /* amber "needs your check" */
+  --warn-bg: #FDF5E6;
+  --warn-border: #E8B66E;
+  --danger: #B3261E;         /* emergency red */
+  --danger-bg: #FDF0EF;
+  --unclear: #72807B;        /* could not read grey */
+  --unclear-bg: #EFEBE4;
+
+  /* Engineer Layer ("Under the hood" drawer) */
+  --eng-surface: #0D2622;
+  --eng-card: #13332E;
+  --eng-border: #1E443E;
+  --eng-text: #F4EFE6;
+  --eng-muted: #8DA19A;
+  --eng-accent: #3EA8A0;
+
+  /* Typography */
+  --font-heading: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-tamil: "Anek Tamil", "Noto Sans Tamil", "Instrument Sans", sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Shape & Elevation (radius 10 to 14px, borders over shadows) */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-subtle: 0 1px 2px rgba(23, 35, 31, 0.04), 0 2px 4px rgba(23, 35, 31, 0.02);
+  --shadow-floating: 0 8px 24px rgba(23, 35, 31, 0.08);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain texture overlay (3.5% opacity) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Tamil script readability rules */
+:lang(ta), [lang="ta"] {
+  font-family: var(--font-tamil);
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 2.5vw, 2.1rem); }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.15rem; }
+
+p {
+  margin-bottom: 0.5rem;
+}
+
+/* Monospace font strictly for engineer layer and raw data numbers */
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Focus rings */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   App Layout & Shell
+   ========================================================================== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--canvas);
+}
+
+/* Slim Offline Strip (Honesty rule) */
+.offline-top-strip {
+  background-color: #F8EFE2;
+  border-bottom: 1px solid #E4D5BC;
+  color: #7A4B00;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.28rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  letter-spacing: 0.01em;
+  z-index: 50;
+}
+
+.offline-top-strip.offline-strip-warning {
+  background-color: #FEF2F2;
+  border-bottom: 1px solid #FCA5A5;
+  color: #991B1B;
+}
+
+/* Top bar: wordmark left; language switch, Under the hood, avatar right.
+   Must NEVER wrap or scroll sideways at 360, 768, 1440. */
+.app-top-bar {
+  background-color: var(--card);
+  border-bottom: 1px solid var(--hairline);
+  height: 56px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  box-sizing: border-box;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.brand-wordmark {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.brand-suffix {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* Segmented Language Switcher (EN | தமிழ்) */
+.lang-segmented-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.lang-segment-btn {
+  padding: 0.28rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-segment-btn:hover {
+  color: var(--ink);
+}
+
+.lang-segment-btn.active {
+  background-color: var(--card);
+  border-color: var(--hairline);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-subtle);
+}
+
+/* Under the Hood Icon Button */
+.under-hood-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  transition: all 0.15s ease;
+}
+
+.under-hood-btn:hover {
+  background-color: var(--canvas);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Patient Avatar */
+.patient-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--primary-subtle);
+  border: 1.5px solid var(--hairline);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  user-select: none;
+}
+
+/* Header Auth Buttons & User Status */
+.auth-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-user-pill:hover {
+  background-color: var(--card);
+  border-color: var(--primary);
+}
+
+.auth-user-role-tag {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+  background-color: #e0f2fe;
+  color: #0369a1;
+  font-weight: 700;
+}
+
+.auth-user-role-tag.caregiver {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.auth-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.auth-signin-btn:hover {
+  background-color: var(--primary-hover, #0f766e);
+}
+
+/* ==========================================================================
+   App Shell Layout (Desktop Left Rail vs Mobile Bottom Bar)
+   ========================================================================== */
+.app-shell-body {
+  display: flex;
+  flex: 1;
+  min-height: calc(100vh - 56px);
+  position: relative;
+}
+
+/* Desktop Slim Left Rail */
+.desktop-left-rail {
+  width: 96px;
+  background-color: var(--card);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem 0;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.rail-nav-btn {
+  width: 78px;
+  padding: 0.65rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.rail-nav-btn:hover {
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+.rail-nav-btn.active {
+  background-color: var(--canvas);
+  color: var(--primary);
+  border-color: var(--hairline);
+  font-weight: 600;
+}
+
+/* Mobile Bottom Tab Bar */
+.mobile-bottom-tabs {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: var(--card);
+  border-top: 1px solid var(--hairline);
+  z-index: 40;
+  padding: 0 0.5rem;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 -2px 8px rgba(23, 35, 31, 0.04);
+}
+
+.mobile-tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.mobile-tab-btn.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Feature Viewport Container */
+.feature-viewport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive breakpoint for mobile navigation */
+@media (max-width: 768px) {
+  .desktop-left-rail {
+    display: none;
+  }
+
+  .mobile-bottom-tabs {
+    display: flex;
+  }
+
+  .feature-viewport {
+    padding: 1rem 1rem 5rem 1rem; /* bottom padding for mobile tab bar */
+  }
+
+  .app-top-bar {
+    padding: 0 0.85rem;
+  }
+}
+
+/* Small mobile (360px) guarantees */
+@media (max-width: 380px) {
+  .brand-suffix {
+    display: none;
+  }
+  .brand-wordmark {
+    font-size: 1.2rem;
+  }
+  .lang-segment-btn {
+    padding: 0.2rem 0.4rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Universal Footer (Patient Layer)
+   ========================================================================== */
+.app-footer {
+  border-top: 1px solid var(--hairline);
+  background-color: var(--card);
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-top: auto;
+}
+
+.footer-notice {
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.footer-links a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.82rem;
+  transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-separator {
+  color: var(--hairline);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   Member 2 Navigation & Role Switcher
+   ========================================================================== */
+.role-segmented-switch {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  gap: 2px;
+}
+
+.role-segment-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.role-segment-btn:hover {
+  color: var(--ink);
+}
+
+.role-segment-btn.active {
+  background-color: var(--card);
+  border-color: var(--hairline);
+  color: var(--primary);
+  font-weight: 700;
+  box-shadow: var(--shadow-subtle);
+}
+
+.rail-nav-divider {
+  width: 50px;
+  height: 1px;
+  background-color: var(--hairline);
+  margin: 0.3rem 0;
+}
+
+/* Mobile More Drawer */
+.mobile-more-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 55;
+  display: flex;
+  align-items: flex-end;
+}
+
+.mobile-more-drawer {
+  background: var(--card);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  width: 100%;
+  max-height: 80vh;
+  padding: 1.25rem 1.25rem calc(60px + 1.5rem) 1.25rem;
+  overflow-y: auto;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.mobile-more-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mobile-more-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mobile-more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.more-drawer-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+}
+
+.more-drawer-btn.active {
+  background: var(--primary-subtle);
+  color: var(--primary);
+  border-color: var(--primary);
+}
