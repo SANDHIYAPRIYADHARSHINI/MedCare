@@ -1,9 +1,5 @@
 # MedCare: Patient-Centered Prescription & Care Companion
 
-> **AMD Developer Hackathon ACT III (lablab.ai)**  
-> **Track 2: Health and Wellbeing**  
-> *Hardware Acceleration: LLM on configured LLM endpoint with ROCm™ infrastructure, OCR & embeddings on Host CPU*
-
 MedCare bridges patient health literacy, clinical safety, and accessibility. It digitizes paper prescriptions (supporting both English and Tamil), verifies extracted dosages against deterministic clinical safety gates, and provides a citation-grounded conversational assistant that empowers patients while keeping healthcare professionals firmly in the loop.
 
 ---
