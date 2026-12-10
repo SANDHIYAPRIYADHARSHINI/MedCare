@@ -2,7 +2,7 @@
 
 > **AMD Developer Hackathon ACT III (lablab.ai)**  
 > **Track 2: Health and Wellbeing**  
-> *Hardware Acceleration: LLM on configured LLM endpoint with ROCm™ infrastructure, OCR & embeddings on Host CPU*
+> *LLM through a configurable endpoint; OCR and embeddings run on the host CPU.*
 
 MedCare bridges patient health literacy, clinical safety, and accessibility. It digitizes paper prescriptions (supporting both English and Tamil), verifies extracted dosages against deterministic clinical safety gates, and provides a citation-grounded conversational assistant that empowers patients while keeping healthcare professionals firmly in the loop.
 
@@ -40,7 +40,7 @@ flowchart TD
     end
 
     subgraph AMDCloud["Configured LLM endpoint"]
-        LLMEndpoint["Gemma /chat/completions\nvLLM on AMD ROCm"]
+        LLMEndpoint["Configured model /chat/completions"]
     end
 
     UI -->|REST / SSE| API
@@ -69,18 +69,17 @@ flowchart TD
 
 ## Run in 10 Minutes
 
-You can launch MedCare locally in less than 10 minutes using either **Mock Mode** (zero GPU required, instant demo) or **AMD ROCm Mode** (real GPU inference).
+You can launch MedCare locally using **Mock Mode** (no GPU required) or a configured OpenAI-compatible model endpoint.
 
 ### Prerequisites
 - Docker & Docker Compose
 - Node.js (v18+) & npm (for web frontend)
-- *For ROCm GPU execution*: AMD Instinct GPU with ROCm drivers (`/dev/kfd`, `/dev/dri`) or access to AMD Developer Cloud.
 
 ---
 
 ### Instant Run via Docker Compose (Mock Mode, Zero GPU Needed)
 
-Mock Mode returns realistic, synthetically validated fixtures identical in shape to real ROCm model outputs.
+Mock Mode returns synthetic fixtures with the same response shape as model outputs.
 
 1. **Clone the repository:**
    ```bash
@@ -214,7 +213,7 @@ AI models never have the final word on medical safety. Our architecture maps dir
 
 ## Results & Evaluation Benchmarks
 
-> **Notice:** Quantitative benchmark metrics and latency results are **to be filled from eval/results** following scheduled benchmark execution on AMD Developer Cloud ROCm GPU instances. In accordance with project standards, no synthetic or fabricated performance figures are published.
+> **Notice:** Quantitative benchmark metrics and latency results are **to be filled from eval/results** after benchmark execution on the target environment. In accordance with project standards, no synthetic or fabricated performance figures are published.
 
 ### Benchmark & Evaluation Methodology
 The evaluation suite under `services/ai/eval/` consists of:
@@ -227,9 +226,9 @@ The evaluation suite under `services/ai/eval/` consists of:
    - Evaluated across 40 clinical question scenarios (answerable, unanswerable from documents, and clinical judgment requests) plus 25 bilingual red-flag emergency prompts.
    - Measures citation precision, unsupported answer rejection rate, and 100% emergency escalation recall.
 
-3. **AMD ROCm Latency & Throughput Benchmark (`eval/bench_latency.py`):**
+3. **Latency & Throughput Benchmark (`eval/bench_latency.py`):**
    - Benchmarks concurrent load across concurrency levels 1, 4, 8, and 16.
-   - Measures p50 and p95 end-to-end latency, requests per second, token generation rate, time-to-first-token (TTFT), and continuous GPU VRAM/utilization sampled from `rocm-smi`.
+   - Measures p50 and p95 end-to-end latency, requests per second, token generation rate, time-to-first-token (TTFT), and GPU VRAM/utilization when supported.
 
 *All empirical run artifacts will be output directly to `services/ai/eval/results/summary.json` and rendered in the live `AmdPanel` component.*
 
@@ -239,7 +238,7 @@ The evaluation suite under `services/ai/eval/` consists of:
 
 ```
 MedCare/
-├── docker-compose.yml              # AI service & ROCm vLLM container orchestration
+├── docker-compose.yml              # Local service orchestration
 ├── LICENSE                         # MIT License
 ├── README.md                       # Project documentation & Track 2 safety brief
 ├── AGENTS.md                       # Agentic coding rules & safety protocols
@@ -249,8 +248,6 @@ MedCare/
 │       └── public/                 # Synthetic prescription demo images
 ├── infra/
 │   ├── docker-compose.yml          # Infrastructure compose configuration
-│   └── vllm/
-│       └── serve.sh                # ROCm vLLM execution script (flags marked TO_VERIFY)
 ├── services/
 │   └── ai/                         # Stateless AI Microservice (FastAPI)
 │       ├── app/
@@ -264,17 +261,6 @@ MedCare/
 │       └── tests/                  # Pytest verification & safety test suite
 └── docs/                           # Product specifications, safety requirements & contracts
 ```
-
----
-
-## Items to Verify for Production / AMD Deployment
-
-As documented in `docs/amd-deployment.md` and `infra/vllm/serve.sh`, the following deployment flags are designated `[TO_VERIFY]` and should be confirmed against the target AMD ROCm environment:
-- **vLLM Docker Image Tag:** Confirm current container image matching target GPU architecture (e.g., `rocm/vllm:rocm6.2_mi300_ubuntu22.04` or `rocm/vllm:latest`).
-- **Context Length (`--max-model-len 8192`):** Validate memory headroom for target batch sizes.
-- **Multimodal Argument (`--limit-mm-per-prompt image=2`):** Verify multi-image prompt argument syntax on the deployed vLLM release.
-- **GPU Memory Allocation (`--gpu-memory-utilization 0.60`):** Fine-tune memory ceiling to ensure sufficient VRAM headroom on the ROCm GPU for target context length and batch concurrency.
-- **Regional Emergency Helplines:** Verify active telephone numbers for Tamil Nadu / Indian crisis support hotlines (e.g. Tele-MANAS `14416`) prior to clinical deployment.
 
 ---
 
