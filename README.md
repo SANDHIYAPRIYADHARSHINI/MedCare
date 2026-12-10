@@ -126,6 +126,30 @@ Mock Mode returns synthetic fixtures with the same response shape as model outpu
    ```
    *Open `http://localhost:5173` in your browser. You can immediately upload sample prescriptions from `apps/web/public/` (e.g. `rx_demo_001.png`), review extracted medicines, and test grounded chat.*
 
+### Live chat and safety responses
+
+With `MOCK_MODE=false` in the AI service and `VITE_USE_FIXTURES=false` in the
+web app, Ask MedCare uses the configured `LLM_BASE_URL`, `LLM_API_KEY`, and
+`LLM_MODEL`. Greetings and conversational follow-ups are generated from the
+conversation history, not selected from a fixed list of replies. A separate
+model call checks that these replies contain no medical claims. Such replies
+have no citations and retain `support_status: unsupported`, meaning they make
+no document-backed claims; the shared response shape is unchanged.
+
+Medical questions still use supplied documents and the grounding checks.
+Caller documents are retrieved separately so reference entries cannot displace
+the patient's prescription. Emergency, clinical-safety, and unsupported-answer
+responses deliberately remain safety templates. Model verification is fallible;
+it supplements the deterministic checks rather than guaranteeing safety.
+Provider or malformed conversational-output failures return a retryable error.
+Successful live responses report model and token metrics, including the
+conversation verification calls. `MOCK_MODE=true` continues to return fixtures.
+
+Restart the AI service after changing its configuration:
+`cd services/ai` then `.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8100`
+on Windows. Restart Vite after changing web environment settings. Keep API keys
+only in the AI service's local `.env`; never place them in `VITE_*` variables.
+
 ---
 
 ## Safety Architecture (Health and Wellbeing)

@@ -72,8 +72,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
     setMessages((prev) => [...prev, userMsg]);
     setInputText("");
 
-    // Guard: Must have confirmed prescription before asking clinical questions
-    if (!confirmedExtraction) {
+    // Fixtures need a prescription; live requests can safely reach the AI safety router.
+    if (!confirmedExtraction && useFixtures) {
       const promptToAddMsg: ChatMessage = {
         id: `asst-${Date.now()}`,
         sender: "assistant",
@@ -89,7 +89,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
     setIsLoading(true);
 
     // Prepare ChatDocument from confirmed extraction
-    const documents: ChatDocument[] = [
+    const documents: ChatDocument[] = confirmedExtraction ? [
       {
         doc_id: confirmedExtraction.document_id,
         type: "prescription",
@@ -102,7 +102,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({
         },
         ocr_lines: confirmedExtraction.ocr.lines,
       },
-    ];
+    ] : [];
 
     const chatRequest: ChatRequest = {
       messages: [
